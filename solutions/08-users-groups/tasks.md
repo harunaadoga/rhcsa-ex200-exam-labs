@@ -36,8 +36,7 @@ Remove the `#` from the `minlen` line and set it to this, then save and quit:
 minlen = 8
 ```
 
-### Maximum age 30 days
-For new users:
+### Maximum age 30 days for new users
 ```bash
 vi /etc/login.defs
 ```
@@ -46,7 +45,8 @@ Change the `PASS_MAX_DAYS` line to this, then save and quit:
 PASS_MAX_DAYS   30
 ```
 
-For existing users (login.defs only applies to users created after the change):
+### Maximum age 30 days for haruna, umar and adoga
+login.defs only applies to users created after the change, so set existing users with `chage`:
 ```bash
 chage -M 30 haruna
 chage -M 30 umar

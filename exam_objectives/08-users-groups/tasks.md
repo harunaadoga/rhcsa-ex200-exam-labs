@@ -11,7 +11,8 @@ Change adoga's password to `perfect`
 
 ## Password Policies
 - Minimum password length: 8 characters
-- Maximum password age: 30 days, for new users and for haruna, umar and adoga
+- Maximum password age for new users: 30 days
+- Maximum password age for haruna, umar and adoga: 30 days
 
 ## Cleanup
 - Remove umar from sharegroup

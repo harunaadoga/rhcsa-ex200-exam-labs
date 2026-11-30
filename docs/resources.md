@@ -12,7 +12,7 @@ A short list of free resources. All links checked.
 - [RHEL 9 documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9)
 
 ## Learn the Command Line
-- [The Linux Command Line](https://www.linuxcommand.org/tlcl.php): free book by William Shotts, a good place to start
+- [The Linux Command Line](../books/the-linux-command-line.pdf): free book by William Shotts, a good place to start. Download it from this repo, or get newer editions from the [author's site](https://linuxcommand.sourceforge.io/tlcl.php)
 - [tldr pages](https://tldr.sh/): short, practical examples for common commands
 
 ## Get a Lab OS

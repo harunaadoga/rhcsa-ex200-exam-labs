@@ -99,6 +99,14 @@ bash setup-repo.sh
 
 It takes a few minutes and prints `repo server ready` when it's done. If it fails, revert the repo VM to `fresh`, fix the cause and run it again.
 
+Then check that node1 and node2 can reach it. On both, as root:
+
+```bash
+curl -sI http://repo.rhcsa.home/repo/BaseOS/ | head -1          # HTTP/1.1 200 OK
+```
+
+Anything other than `200 OK` means the node can't reach the repo server. Check the node's IP and `/etc/hosts` (step 3), then try again.
+
 ## 5. Snapshot All Three VMs
 
 Take a snapshot of all three VMs named `clean`. You can now start the objective labs.

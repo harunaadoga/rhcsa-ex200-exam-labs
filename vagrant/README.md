@@ -47,7 +47,7 @@ sudo -i
 Broke something? Go back to the snapshot:
 
 ```bash
-vagrant snapshot restore clean
+vagrant snapshot restore --no-provision clean
 ```
 
 ## The Mock Exam
@@ -55,14 +55,19 @@ vagrant snapshot restore clean
 Go back to the clean snapshot, then run the prep scripts:
 
 ```bash
-vagrant snapshot restore clean
+vagrant snapshot restore --no-provision clean
 vagrant ssh node1 -c "curl -sO https://raw.githubusercontent.com/harunaadoga/rhcsa-ex200-exam-labs/main/mock-exam/prep-node1.sh && sudo bash prep-node1.sh"
 vagrant ssh node2 -c "curl -sO https://raw.githubusercontent.com/harunaadoga/rhcsa-ex200-exam-labs/main/mock-exam/prep-node2.sh && sudo bash prep-node2.sh"
 ```
 
-Then open the [exam](../mock-exam/exam.md) and start a 3 hour timer. Do the exam on the VM consoles, like the real exam: open VirtualBox, select `rhcsa-node1` or `rhcsa-node2`, and click **Show**.
+Then open the [exam](../mock-exam/exam.md) and start a 3 hour timer. Do the exam on the VM consoles, like the real exam: open VirtualBox, select `rhcsa-node1` or `rhcsa-node2`, and click **Show**. Click inside the window to type in it. Press the right `Ctrl` key to get your mouse back.
 
-node1 keeps internet through Vagrant's network card during the exam. That doesn't change any task or the grading.
+Four things are different from a lab you built by hand:
+
+- **Task 1:** node1 has two network connections. Fix the one called `lab`. The other one belongs to Vagrant: leave it alone, or `vagrant ssh` stops working.
+- **Rebooting:** reboot from inside the VM (`reboot`), never with `vagrant reload` or `vagrant halt` and `vagrant up`. Vagrant sets the hostname back to `node1.rhcsa.home` when it starts a VM, which would undo task 2.
+- **Internet:** the nodes keep internet through Vagrant's network card during the exam. That doesn't change any task or the grading.
+- **Root password:** node1's root password is `redhat`.
 
 When you finish, grade on each node's console as root:
 

@@ -25,6 +25,20 @@ if [ "$(getenforce)" != "Enforcing" ]; then
     echo "WARNING: SELinux is $(getenforce), not Enforcing. Several exam tasks need it enforcing."
 fi
 
+# A boot menu you can see and stop on the VM window (mock exam task 15).
+# Cloud images hide it and send the console to a serial port, so undo both.
+if grep -q '^GRUB_TIMEOUT=' /etc/default/grub; then
+    sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=5/' /etc/default/grub
+else
+    echo 'GRUB_TIMEOUT=5' >> /etc/default/grub
+fi
+sed -i 's/console=ttyS[^ "]*//g; s/^GRUB_TERMINAL.*/GRUB_TERMINAL="console"/' /etc/default/grub
+for arg in $(tr ' ' '\n' < /proc/cmdline | grep '^console=ttyS'); do
+    grubby --update-kernel=ALL --remove-args="$arg"
+done
+grub2-editenv - unset menu_auto_hide
+grub2-mkconfig -o /boot/grub2/grub.cfg
+
 # Passwords: root and hadoga are both "redhat". Change them if you like.
 echo "root:redhat" | chpasswd
 useradd -G wheel hadoga

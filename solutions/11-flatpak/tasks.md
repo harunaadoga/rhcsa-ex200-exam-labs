@@ -43,3 +43,30 @@ flatpak uninstall --unused -y
 flatpak list --app          # firefox gone
 flatpak list --runtime      # unused runtimes gone
 ```
+
+## Extra practice (no video)
+
+## Task 3: Flatpak for One User
+
+Add `--user` to every command. It uses `hadoga`'s own Flatpak installation, in `~/.local/share/flatpak`, not the system-wide one in `/var/lib/flatpak`. No root needed.
+
+```bash
+su - hadoga
+
+# 3.1 Add the repository for hadoga only
+flatpak remote-add --user --if-not-exists flathub-user https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remotes --user                          # flathub-user  user
+
+# 3.2 Install Firefox for hadoga only
+flatpak install --user -y flathub-user org.mozilla.firefox
+flatpak list --user --app                       # Firefox
+
+exit
+```
+
+If the install prints a note that a directory is not in the search path, ignore it. That only affects desktop menus.
+
+```bash
+# 3.3 As root
+flatpak remotes                                 # flathub-user is not listed
+```

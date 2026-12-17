@@ -21,3 +21,12 @@ This server doesn't exist in the lab, so chrony won't actually sync. Check that 
 ## Task 4: GRUB
 4.1 Set `GRUB_TIMEOUT=10` and `GRUB_TIMEOUT_STYLE=hidden`, and add `quiet` to `GRUB_CMDLINE_LINUX`.
 4.2 Apply the changes.
+
+## Extra practice (no video)
+
+## Task 5: Systemd Timer
+5.1 Create the script `/usr/local/bin/disk-report.sh`. It appends the date and the disk usage of `/` to `/var/log/disk-report.log`. Make it executable.
+5.2 Create a service called `disk-report.service` that runs the script.
+5.3 Create a timer called `disk-report.timer` that runs the service every day at 02:30. If the server is off at 02:30, the run must happen when it next boots.
+5.4 Enable the timer so it survives a reboot, and check when it runs next.
+5.5 Change the timer to run every 15 minutes.

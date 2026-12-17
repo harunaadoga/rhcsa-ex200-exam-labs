@@ -78,3 +78,43 @@ firewall-cmd --reload
 
 curl http://192.168.70.10:85             # RHCSA works
 ```
+
+## Extra practice (no video)
+
+## Task 3: SSH on Another Port (node1)
+
+### 3.1 Listen on port 2222
+```bash
+vi /etc/ssh/sshd_config
+```
+Find the `#Port 22` line. Replace it with these two lines, then save and quit:
+```
+Port 22
+Port 2222
+```
+> Keep `Port 22`. With only `Port 2222`, sshd stops listening on port 22 when it restarts, and your SSH session on port 22 won't reconnect.
+
+### 3.2 SELinux and the firewall
+SELinux only lets sshd use the ports labelled `ssh_port_t`.
+```bash
+dnf install -y policycoreutils-python-utils      # only if semanage is missing
+semanage port -l | grep -w ssh_port_t            # ssh_port_t  tcp  22
+semanage port -a -t ssh_port_t -p tcp 2222
+semanage port -l | grep -w ssh_port_t            # ssh_port_t  tcp  2222, 22
+```
+If `semanage port -a` says the port is already defined, it belongs to another label. Use `-m` instead of `-a` to change it.
+```bash
+firewall-cmd --permanent --add-port=2222/tcp
+firewall-cmd --reload
+
+sshd -t                                          # no output means the config is valid
+systemctl restart sshd
+
+# Verify
+ss -tlnp | grep sshd                             # listening on 22 and 2222
+```
+
+### 3.3 Test from node2
+```bash
+ssh -p 2222 hadoga@node1
+```

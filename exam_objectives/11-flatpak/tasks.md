@@ -12,3 +12,10 @@
 2.3 List installed Flatpaks
 2.4 Update Firefox
 2.5 Remove Firefox and clean unused runtimes
+
+## Extra practice (no video)
+
+## Task 3: Flatpak for One User
+3.1 As `hadoga`, add the Flathub repository with the name `flathub-user`, for `hadoga` only.
+3.2 As `hadoga`, install Firefox from `flathub-user`, for `hadoga` only.
+3.3 As root, check that `flathub-user` isn't in the system-wide remotes.

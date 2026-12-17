@@ -17,12 +17,32 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 - [Quick Reference](./docs/quick-reference.md)
 - [Resources](./docs/resources.md)
 
-## Exam Versions
+## RHEL 9 or RHEL 10 Exam: What's Different
 
-| Exam version | Extra objective |
-|---------|-----------------|
-| RHCSA on RHEL 9 | Manage Containers (Podman) |
-| RHCSA on RHEL 10 | Manage Software with Flatpak |
+When you book the RHCSA, you choose the exam version. The RHEL 9 exam (version 9.3 at the time of writing) and the RHEL 10 exam test almost the same skills. The main difference is one objective:
+
+| | RHEL 9 exam | RHEL 10 exam |
+|---|---|---|
+| Containers with Podman | ✅ On the exam | ❌ Removed |
+| Software from Flatpak repositories | ❌ Not on the exam | ✅ New |
+| Everything else (essential tools, scripts, running systems, storage, file systems, deploy and maintain, networking, users and groups, security) | ✅ | ✅ Same |
+
+▶ [Watch: RHCSA EX200 on RHEL 10, what changed](https://www.youtube.com/watch?v=A8p1bZWebOI&t=44s)
+
+**Which labs to do:**
+
+| Your exam | Labs | Mock exam |
+|-----------|------|-----------|
+| RHEL 9 | 01 to 10 | Task 21a (containers) |
+| RHEL 10 | 01 to 09, and 11 | Task 21b (Flatpak) |
+
+Practise on the same major version as your exam: RHEL, Rocky Linux or AlmaLinux 9 for the RHEL 9 exam, 10 for the RHEL 10 exam.
+
+**Where to find the official objectives:**
+- [EX200 exam page](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam): Red Hat shows only the objectives for the newest version, currently RHEL 10. Open the "Study points for the exam" section.
+- RHEL 9 objectives: Red Hat no longer lists them on a public page. To get them for the version you booked, ask Red Hat's exam support through their [training contact form](https://rhtapps.redhat.com/comments).
+
+Red Hat can change the objectives at any time, so check the official page before you book.
 
 ## Which Linux to Use
 

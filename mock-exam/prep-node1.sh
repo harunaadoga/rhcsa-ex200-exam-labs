@@ -49,11 +49,13 @@ mv /etc/yum.repos.d/*.repo /root/repos-backup/ 2>/dev/null || true
 dnf clean all
 
 # Task 1: move node1 off the lab network. The exam starts on the console.
-CON=$(nmcli -g NAME,TYPE con show --active | awk -F: '$2 ~ /ethernet/ {print $1; exit}')
-if [ -z "$CON" ]; then
-    echo "No active wired connection found on node1."
+# Use the connection that has the lab address, whatever the card is called
+DEV=$(ip -4 -o addr show | awk '/ 192\.168\.70\.10\// {print $2; exit}')
+if [ -z "$DEV" ]; then
+    echo "node1 doesn't have 192.168.70.10. Check the lab network setup."
     exit 1
 fi
+CON=$(nmcli -g GENERAL.CONNECTION device show "$DEV")
 nmcli con mod "$CON" ipv4.method manual ipv4.addresses 10.0.0.10/24 ipv4.gateway "" ipv4.dns ""
 
 # Save the grader now, while there is internet (node1 loses it in task 1)

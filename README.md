@@ -14,9 +14,22 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 - [Free RHCSA Hands-on YouTube Playlist](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
 - [Official RHCSA Exam Objectives (RHEL 10)](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam)
 - [RHCSA Exam Objectives (RHEL 9.3)](./docs/exam-objectives-v9.3.md)
+- [Build the Lab in One Command (Vagrant)](./vagrant/README.md)
 - [Mock Exam](./mock-exam/exam.md)
 - [Quick Reference](./docs/quick-reference.md)
 - [Resources](./docs/resources.md)
+
+## Build the Whole Lab in One Command
+
+On an Intel or AMD computer with [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://developer.hashicorp.com/vagrant/install), one command builds all three VMs (repo, node1 and node2) on AlmaLinux 10, ready for the labs and the mock exam:
+
+```bash
+git clone https://github.com/harunaadoga/rhcsa-ex200-exam-labs
+cd rhcsa-ex200-exam-labs/vagrant
+ISO=~/Downloads/AlmaLinux-10.3-x86_64-dvd.iso vagrant up
+```
+
+You need the AlmaLinux 10 DVD ISO. Full steps, checks and snapshots: [Vagrant lab](./vagrant/README.md). On a Mac with Apple Silicon, or to use RHEL or Rocky Linux, build the VMs by hand with the [setup guide](./mock-exam/setup.md).
 
 ## RHEL 9 or RHEL 10 Exam: What's Different
 
@@ -65,7 +78,7 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 
 ## How to Use
 
-1. Build the lab: `node1` and `node2` running RHEL, Rocky Linux or AlmaLinux. A third `repo` VM is optional for the labs and needed for the mock exam. See the [setup guide](./mock-exam/setup.md).
+1. Build the lab: `node1` and `node2` running RHEL, Rocky Linux or AlmaLinux. A third `repo` VM is optional for the labs and needed for the mock exam. See the [setup guide](./mock-exam/setup.md). On VirtualBox, the [Vagrant lab](./vagrant/README.md) builds all three with one command.
 2. Work through each objective in order
 3. Try every task **before** opening the solution
 4. Watch the matching video if you get stuck

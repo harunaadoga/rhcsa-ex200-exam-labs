@@ -59,7 +59,7 @@ su - hadoga
 
 # 3.1 Add the repository for hadoga only
 flatpak remote-add --user --if-not-exists flathub-user https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remotes --user                          # flathub-user  user
+flatpak remotes --user                          # flathub-user
 
 # 3.2 Install Firefox for hadoga only
 flatpak install --user -y flathub-user org.mozilla.firefox

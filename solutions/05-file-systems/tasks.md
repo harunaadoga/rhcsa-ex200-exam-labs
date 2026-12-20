@@ -63,4 +63,4 @@ mount | grep netdir         # shows the NFS mount
 
 ---
 
-**Survives a reboot?** The resized volume does on its own. autofs only does if the service is enabled: `systemctl enable --now autofs`.
+**Survives a reboot?** The resized volume does on its own. autofs keeps working after a reboot only if you enabled the service, not just started it: `systemctl enable --now autofs`.

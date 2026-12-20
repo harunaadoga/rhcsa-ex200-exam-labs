@@ -2,7 +2,7 @@
 
 One lab for everything. The objective labs need **node1** and **node2** (plus the **repo** VM for labs 05 and 10). The mock exam needs all three VMs.
 
-On VirtualBox with an Intel or AMD computer, the [Vagrant lab](../vagrant/README.md) does steps 1 to 4 for you with one command.
+On VirtualBox with an Intel or AMD computer, the [Vagrant RHCSA lab](../vagrant/README.md) does steps 1 to 4 for you with one command.
 
 ![Lab topology](../docs/lab-topology.png)
 

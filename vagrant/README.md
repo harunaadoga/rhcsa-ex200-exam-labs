@@ -2,6 +2,8 @@
 
 Builds the whole lab with one command: the repo server, node1 and node2, on VirtualBox. It does steps 1 to 4 of [setup.md](../mock-exam/setup.md) for you.
 
+Tested with VirtualBox 7.2.6 and Vagrant 2.4.9 on Ubuntu, with the AlmaLinux 10.3 DVD.
+
 ## What You Need
 
 - [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://developer.hashicorp.com/vagrant/install)
@@ -19,7 +21,19 @@ cd rhcsa-ex200-exam-labs/vagrant
 ISO=~/Downloads/AlmaLinux-10.3-x86_64-dvd.iso vagrant up
 ```
 
-Use the path and name of your own ISO. The first run takes a while: the repo server copies the packages from the DVD. It ends with `repo server ready`.
+Use the path and name of your own ISO. The first run takes 20 to 40 minutes: the repo server copies the packages from the DVD. While each VM boots, a few `Warning: Connection reset. Retrying...` lines are normal. It ends with `node2 ready on 192.168.70.20`.
+
+Setup can install a newer kernel. Reboot all three so they start on it:
+
+```bash
+for v in repo node1 node2; do vagrant ssh $v -c "sudo systemctl reboot"; done
+```
+
+Wait a minute, then check that all three are `running`:
+
+```bash
+vagrant status
+```
 
 Check that both nodes can reach the repo server:
 

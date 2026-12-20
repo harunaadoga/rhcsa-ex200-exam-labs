@@ -14,9 +14,22 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 - [Free RHCSA Hands-on YouTube Playlist](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
 - [Official RHCSA Exam Objectives (RHEL 10)](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam)
 - [RHCSA Exam Objectives (RHEL 9.3)](./docs/exam-objectives-v9.3.md)
+- [Build the Lab in One Command (Vagrant)](./vagrant/README.md)
 - [Mock Exam](./mock-exam/exam.md)
 - [Quick Reference](./docs/quick-reference.md)
 - [Resources](./docs/resources.md)
+
+## Build the Whole Lab in One Command
+
+On an Intel or AMD computer with [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://developer.hashicorp.com/vagrant/install), one command builds all three VMs (repo, node1 and node2) on AlmaLinux 10, ready for the labs and the mock exam:
+
+```bash
+git clone https://github.com/harunaadoga/rhcsa-ex200-exam-labs
+cd rhcsa-ex200-exam-labs/vagrant
+ISO=~/Downloads/AlmaLinux-10.3-x86_64-dvd.iso vagrant up
+```
+
+You need the AlmaLinux 10 DVD ISO. Full steps, checks and snapshots: [Vagrant lab](./vagrant/README.md). On a Mac with Apple Silicon, or to use RHEL or Rocky Linux, build the VMs by hand with the [setup guide](./mock-exam/setup.md).
 
 ## RHEL 9 or RHEL 10 Exam: What's Different
 

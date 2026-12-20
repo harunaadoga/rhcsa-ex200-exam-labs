@@ -40,6 +40,8 @@ Vagrant.configure("2") do |config|
         vb.name = "rhcsa-#{name}"
         vb.memory = memory
         vb.cpus = 2
+        # Always boot from the hard disk, never from the DVD
+        vb.customize ["modifyvm", :id, "--boot1", "disk", "--boot2", "none", "--boot3", "none", "--boot4", "none"]
         # Network card 2 on the lab network. Card 1 is Vagrant's own.
         vb.customize ["modifyvm", :id, "--nic2", "natnetwork", "--nat-network2", "rhcsa"]
         vb.customize ["storagectl", :id, "--name", "SATA", "--portcount", 4]

@@ -14,7 +14,7 @@ EOF
 # Copy BaseOS and AppStream from the ISO
 mkdir -p /mnt/iso /var/www/html/repo
 mount /dev/sr0 /mnt/iso
-cp -r /mnt/iso/BaseOS /mnt/iso/AppStream /var/www/html/repo/
+cp -R /mnt/iso/BaseOS /mnt/iso/AppStream /var/www/html/repo/
 umount /mnt/iso
 
 # Use the copied repos on this server

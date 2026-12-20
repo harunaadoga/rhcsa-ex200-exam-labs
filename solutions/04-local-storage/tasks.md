@@ -1,6 +1,6 @@
 # Solutions - 04 Configure Local Storage
 
-> Run as root on node1. /dev/vdb must be empty: `mklabel` wipes the partition table.
+> Run as root on node1. /dev/vdb must be empty: `mklabel` wipes the partition table. On VirtualBox, VMware, Proxmox or Vagrant the disk is `/dev/sdb`: use that instead.
 
 ## Partition /dev/vdb
 

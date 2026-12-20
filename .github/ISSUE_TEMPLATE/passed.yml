@@ -1,0 +1,29 @@
+name: I passed
+description: Passed the RHCSA with help from these labs? Let others know.
+labels: ["passed"]
+body:
+  - type: markdown
+    attributes:
+      value: Congratulations! Please don't share exam questions or tasks. Red Hat's exam rules don't allow it.
+  - type: dropdown
+    id: version
+    attributes:
+      label: Exam version
+      options:
+        - RHEL 10
+        - RHEL 9
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score (optional)
+      placeholder: e.g. 270/300
+  - type: textarea
+    id: helped
+    attributes:
+      label: What helped most? (optional)
+  - type: textarea
+    id: missing
+    attributes:
+      label: Anything you wish the labs had covered? (optional)

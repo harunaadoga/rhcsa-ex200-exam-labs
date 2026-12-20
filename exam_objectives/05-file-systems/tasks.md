@@ -11,5 +11,3 @@ Needs the optional `repo` VM from the [setup guide](../../mock-exam/setup.md).
 - NFS source: `repo.rhcsa.home:/home/bobby`
 
 Test by logging in as bobby.
-
-**Done?** Reboot, then check every task still works. On the exam, every change must survive a reboot.

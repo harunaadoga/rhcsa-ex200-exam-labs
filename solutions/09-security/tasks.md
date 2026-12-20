@@ -78,3 +78,7 @@ firewall-cmd --reload
 
 curl http://192.168.70.10:85             # RHCSA works
 ```
+
+---
+
+**Survives a reboot?** Only if httpd is enabled and the firewall rule was added with `--permanent`. The SELinux port label from `semanage` stays on its own.

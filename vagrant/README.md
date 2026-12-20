@@ -2,7 +2,7 @@
 
 Builds the whole lab with one command: the repo server, node1 and node2, on VirtualBox. It does steps 1 to 4 of [setup.md](../mock-exam/setup.md) for you.
 
-Tested with VirtualBox 7.2.6 and Vagrant 2.4.9 on Ubuntu, with the AlmaLinux 10.3 DVD.
+Tested with VirtualBox 7.2.6 and Vagrant 2.4.9 on Ubuntu 26.04, with the AlmaLinux 10.3 DVD.
 
 ## What You Need
 

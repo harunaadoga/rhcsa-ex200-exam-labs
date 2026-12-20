@@ -9,6 +9,14 @@ if ISO && !File.file?(ISO)
   abort "ISO not found: #{ISO}"
 end
 
+# VBoxManage, VirtualBox's command line tool. On Windows it isn't on the PATH,
+# so use the folder the VirtualBox installer records.
+VBOXMANAGE = if Gem.win_platform?
+  File.join((ENV["VBOX_MSI_INSTALL_PATH"] || "C:/Program Files/Oracle/VirtualBox").sub(/[\\\/]+\z/, ""), "VBoxManage.exe")
+else
+  "VBoxManage"
+end
+
 # Extra disks are kept in vagrant/.disks
 FileUtils.mkdir_p(File.join(__dir__, ".disks"))
 
@@ -26,8 +34,9 @@ Vagrant.configure("2") do |config|
   # The lab network: a VirtualBox NAT network, 192.168.70.0/24, gateway .1, no DHCP
   config.trigger.before :up do |t|
     t.ruby do
-      unless `VBoxManage natnetwork list`.include?("rhcsa")
-        system("VBoxManage natnetwork add --netname rhcsa --network 192.168.70.0/24 --enable --dhcp off")
+      unless IO.popen([VBOXMANAGE, "natnetwork", "list"], &:read).include?("rhcsa")
+        system(VBOXMANAGE, "natnetwork", "add", "--netname", "rhcsa", "--network", "192.168.70.0/24",
+               "--enable", "--dhcp", "off")
       end
     end
   end
@@ -73,7 +82,8 @@ Vagrant.configure("2") do |config|
         # Take the DVD out before destroying the repo VM, so your ISO is never touched
         m.trigger.before :destroy do |t|
           t.ruby do
-            system("VBoxManage storageattach rhcsa-repo --storagectl SATA --port 1 --device 0 --type dvddrive --medium emptydrive --forceunmount")
+            system(VBOXMANAGE, "storageattach", "rhcsa-repo", "--storagectl", "SATA", "--port", "1",
+                   "--device", "0", "--type", "dvddrive", "--medium", "emptydrive", "--forceunmount")
           end
         end
       end

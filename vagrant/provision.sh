@@ -33,9 +33,12 @@ nmcli con add type ethernet con-name lab ifname "$DEV" \
     ipv4.dns 1.1.1.1 ipv4.route-metric 200
 nmcli con up lab
 
-# Firewall and SELinux, like a normal RHEL install
-dnf install -y firewalld
+# Tools a normal RHEL install has but the Vagrant box leaves out:
+# firewalld, LVM (pvcreate etc.), bzip2 and ACLs (setfacl)
+dnf install -y firewalld lvm2 bzip2 acl
 systemctl enable --now firewalld
+
+# SELinux, like a normal RHEL install
 if [ "$(getenforce)" != "Enforcing" ]; then
     echo "WARNING: SELinux is $(getenforce), not Enforcing. Several exam tasks need it enforcing."
 fi

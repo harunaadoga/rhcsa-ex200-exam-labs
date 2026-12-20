@@ -5,6 +5,7 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 **Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.**
 
 **Tested on:** RHEL 10.2 on Proxmox VE 9.2, built by hand with the [setup guide](./mock-exam/setup.md), and AlmaLinux 10.3 on VirtualBox 7.2.6 with Vagrant 2.4.9 on Ubuntu 26.04, built with the [Vagrant RHCSA lab](./vagrant/README.md). Rocky Linux and AlmaLinux are both rebuilt from the RHEL source, so the same commands work on all three.
+**Tested on:** RHEL 10.2 on Proxmox VE 9.2, built by hand with the [setup guide](./mock-exam/setup.md), and AlmaLinux 10.3 on VirtualBox 7.2.6 with Vagrant 2.4.9, built with the [Vagrant RHCSA lab](./vagrant/README.md). Rocky Linux and AlmaLinux are both rebuilt from the RHEL source, so the same commands work on all three.
 
 [![YouTube Playlist](https://img.shields.io/badge/YouTube-RHCSA%20Playlist-red?logo=youtube)](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)

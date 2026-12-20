@@ -4,12 +4,8 @@ set -e
 IP=$1
 NAME=$2
 
-# The repo server needs the DVD and room to copy it. Check before changing anything.
+# The repo server needs room to copy the DVD. Check before changing anything.
 if [ "$NAME" = "repo" ]; then
-    if ! blkid /dev/sr0 > /dev/null 2>&1; then
-        echo "ERROR: no DVD in the repo VM. Run: vagrant destroy -f repo, then ISO=/path/to/your.iso vagrant up"
-        exit 1
-    fi
     FREE=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
     if [ "$FREE" -lt 12 ]; then
         echo "ERROR: the repo VM has ${FREE}GB free on /. It needs at least 12GB to copy the DVD."

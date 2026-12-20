@@ -12,6 +12,17 @@ end
 # Extra disks are kept in vagrant/.disks
 FileUtils.mkdir_p(File.join(__dir__, ".disks"))
 
+# Repo server setup, run once after the repo VM is up and the ISO is in.
+# Later runs see /root/.repo-ready and skip it.
+REPO_SETUP = "#!/bin/bash\n" + <<~'SCRIPT' + File.read(File.join(__dir__, "..", "mock-exam", "setup-repo.sh")) + "\ntouch /root/.repo-ready\n"
+  [ -f /root/.repo-ready ] && exit 0
+  for i in $(seq 30); do blkid /dev/sr0 > /dev/null 2>&1 && break; sleep 1; done
+  if ! blkid /dev/sr0 > /dev/null 2>&1; then
+      echo "ERROR: no DVD in the repo VM. Run: vagrant destroy -f repo, then ISO=/path/to/your.iso vagrant up"
+      exit 1
+  fi
+SCRIPT
+
 # name => [lab IP, memory in MB, extra disks in GB]
 VMS = {
   "repo"  => ["192.168.70.5",  1024, []],
@@ -40,8 +51,6 @@ Vagrant.configure("2") do |config|
         vb.name = "rhcsa-#{name}"
         vb.memory = memory
         vb.cpus = 2
-        # Always boot from the hard disk, never from the DVD
-        vb.customize ["modifyvm", :id, "--boot1", "disk", "--boot2", "none", "--boot3", "none", "--boot4", "none"]
         # Network card 2 on the lab network. Card 1 is Vagrant's own.
         vb.customize ["modifyvm", :id, "--nic2", "natnetwork", "--nat-network2", "rhcsa"]
         vb.customize ["storagectl", :id, "--name", "SATA", "--portcount", 4]
@@ -56,23 +65,44 @@ Vagrant.configure("2") do |config|
                         "--device", 0, "--type", "hdd", "--medium", file]
         end
 
-        # The repo server copies its packages from the DVD
-        if name == "repo" && ISO
+        # The repo server gets an empty DVD drive. The VMs boot with UEFI, which
+        # would start the installer if the DVD were in at boot, so the ISO only
+        # goes in after the VM is up (see the triggers below).
+        if name == "repo"
           vb.customize ["storageattach", :id, "--storagectl", "SATA", "--port", 1,
-                        "--device", 0, "--type", "dvddrive", "--medium", ISO]
+                        "--device", 0, "--type", "dvddrive", "--medium", "emptydrive"]
         end
       end
 
       m.vm.provision "shell", path: "provision.sh", args: [ip, name]
-      if name == "repo"
-        m.vm.provision "shell", path: "../mock-exam/setup-repo.sh"
-      end
 
-      # Take the DVD out before destroying the repo VM, so your ISO is never touched
       if name == "repo"
+        # 1. With the VM running, put the ISO in the DVD drive
+        m.trigger.after :up do |t|
+          t.ruby do
+            if ISO
+              system("VBoxManage", "storageattach", "rhcsa-repo", "--storagectl", "SATA", "--port", "1",
+                     "--device", "0", "--type", "dvddrive", "--medium", ISO)
+            end
+          end
+        end
+
+        # 2. Set up the repo server (once)
+        m.trigger.after :up do |t|
+          t.run_remote = { inline: REPO_SETUP }
+        end
+
+        # 3. Take the ISO out again, so the VM never boots the installer
+        m.trigger.after :up do |t|
+          t.ruby do
+            system("VBoxManage storageattach rhcsa-repo --storagectl SATA --port 1 --device 0 --type dvddrive --medium emptydrive --forceunmount")
+          end
+        end
+
+        # Take the DVD out before destroying the repo VM, so your ISO is never touched
         m.trigger.before :destroy do |t|
           t.ruby do
-            system("VBoxManage storageattach rhcsa-repo --storagectl SATA --port 1 --device 0 --type dvddrive --medium emptydrive")
+            system("VBoxManage storageattach rhcsa-repo --storagectl SATA --port 1 --device 0 --type dvddrive --medium emptydrive --forceunmount")
           end
         end
       end

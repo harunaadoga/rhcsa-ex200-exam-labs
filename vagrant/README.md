@@ -48,6 +48,27 @@ Then save a snapshot of all three VMs:
 vagrant snapshot save clean
 ```
 
+### On Windows
+
+Use **PowerShell**, not Command Prompt. Two commands are different. Everything else in this guide is the same.
+
+Build the lab (use the path of your own ISO):
+
+```powershell
+git clone https://github.com/harunaadoga/rhcsa-ex200-exam-labs
+cd rhcsa-ex200-exam-labs\vagrant
+$env:ISO = "$HOME\Downloads\AlmaLinux-10.3-x86_64-dvd.iso"
+vagrant up
+```
+
+Reboot all three:
+
+```powershell
+foreach ($v in "repo", "node1", "node2") { vagrant ssh $v -c "sudo systemctl reboot" }
+```
+
+The Vagrant RHCSA lab has not been tested on Windows yet. If something fails, please [open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues).
+
 | VM | IP | Extra disks |
 |----|----|-------------|
 | repo | 192.168.70.5 | none |
@@ -108,5 +129,6 @@ vagrant destroy -f               # delete them (your ISO is not touched)
 
 - **`vagrant up` says your VirtualBox version isn't supported:** install the latest Vagrant from [HashiCorp](https://developer.hashicorp.com/vagrant/install). Some Linux distributions ship an older one.
 - **VirtualBox says VT-x or AMD-V is in use (Linux):** KVM has the CPU. Close other VMs, then run `sudo modprobe -r kvm_intel` (Intel) or `sudo modprobe -r kvm_amd` (AMD), and try again.
+- **Windows: the VMs are very slow, or `vagrant up` times out while waiting for the machine to boot:** Hyper-V is on (WSL 2, Docker Desktop and Memory integrity use it), and VirtualBox runs much slower alongside it. Turn off Hyper-V, or use the [setup guide](../mock-exam/setup.md) with another hypervisor.
 - **The repo VM stops with `no DVD`:** you ran `vagrant up` without `ISO=`. Run `vagrant destroy -f repo`, then the `ISO=... vagrant up` command again.
 - **Anything else in the first build:** run `vagrant destroy -f`, then the `ISO=... vagrant up` command again. If it fails again, [open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues) with the last 30 lines of output.

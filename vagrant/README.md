@@ -11,7 +11,7 @@ Tested with VirtualBox 7.2.6 and Vagrant 2.4.9 on Ubuntu 26.04, with the AlmaLin
 - About 6GB of free RAM and 40GB of free disk
 - The **AlmaLinux 10 DVD ISO** (x86_64), from [almalinux.org](https://almalinux.org/get-almalinux). The VMs run AlmaLinux 10, and the repo server copies its packages from this ISO, so it must be AlmaLinux too
 
-AlmaLinux 10 is rebuilt from the same source as RHEL 10, so the commands and exam tasks are the same. There's no public RHEL 10 Vagrant box. To practise on RHEL itself, build the VMs by hand with [setup.md](../mock-exam/setup.md).
+AlmaLinux 10 is rebuilt from the same source as RHEL 10, so the commands and exam tasks are the same. There's no public RHEL 10 Vagrant box. To practise on RHEL itself, use [setup.md](../mock-exam/setup.md).
 
 ## Build the Lab
 
@@ -104,7 +104,7 @@ vagrant ssh node1 -c "curl -sO https://raw.githubusercontent.com/harunaadoga/rhc
 
 Then open the [exam](../mock-exam/exam.md) and start a 3 hour timer. Do the exam on the VM consoles, like the real exam: open VirtualBox, select `rhcsa-node1` or `rhcsa-node2`, and click **Show**. Click inside the window to type in it. Press the right `Ctrl` key to get your mouse back.
 
-Four things are different from a lab you built by hand:
+Four things are different from the [setup guide](../mock-exam/setup.md) lab:
 
 - **Task 1:** node1 has two network connections. Fix the one called `lab`. The other one belongs to Vagrant: leave it alone, or `vagrant ssh` stops working.
 - **Rebooting:** reboot from inside the VM (`reboot`), never with `vagrant reload` or `vagrant halt` and `vagrant up`. Vagrant sets the hostname back to `node1.rhcsa.home` when it starts a VM, which would undo task 2.

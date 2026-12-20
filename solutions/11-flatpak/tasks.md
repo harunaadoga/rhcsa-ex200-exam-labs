@@ -48,6 +48,8 @@ flatpak list --runtime      # unused runtimes gone
 
 ## Task 3: Flatpak for One User
 
+Flatpak must be installed first, from Task 1.1. If you skipped Task 1, run `dnf install -y flatpak` as root.
+
 Add `--user` to every command. It uses `hadoga`'s own Flatpak installation, in `~/.local/share/flatpak`, not the system-wide one in `/var/lib/flatpak`. No root needed.
 
 ```bash

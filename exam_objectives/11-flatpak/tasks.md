@@ -16,6 +16,8 @@
 ## Extra practice (no video)
 
 ## Task 3: Flatpak for One User
+Flatpak must be installed first (Task 1.1).
+
 - 3.1 As `hadoga`, add the Flathub repository with the name `flathub-user`, for `hadoga` only.
 - 3.2 As `hadoga`, install Firefox from `flathub-user`, for `hadoga` only.
 - 3.3 As root, check that `flathub-user` isn't in the system-wide remotes.

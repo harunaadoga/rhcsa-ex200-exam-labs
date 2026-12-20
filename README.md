@@ -4,6 +4,8 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 
 **Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.**
 
+**Tested on:** RHEL 10.2 on Proxmox VE 9.2, built by hand with the [setup guide](./mock-exam/setup.md), and AlmaLinux 10.3 on VirtualBox 7.2.6 with Vagrant 2.4.9, built with the [Vagrant RHCSA lab](./vagrant/README.md). Rocky Linux and AlmaLinux are both rebuilt from the RHEL source, so the same commands work on all three.
+
 [![YouTube Playlist](https://img.shields.io/badge/YouTube-RHCSA%20Playlist-red?logo=youtube)](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
@@ -21,7 +23,7 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 
 ## Build the Whole Lab in One Command
 
-On an Intel or AMD computer with [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://developer.hashicorp.com/vagrant/install), one command builds all three VMs (repo, node1 and node2) on AlmaLinux 10, ready for the labs and the mock exam:
+On an Intel or AMD computer with [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://developer.hashicorp.com/vagrant/install), one command builds all three VMs (repo, node1 and node2), ready for the labs and the mock exam. It uses AlmaLinux 10, a free rebuild of RHEL 10, because there's no public RHEL 10 Vagrant box:
 
 ```bash
 git clone https://github.com/harunaadoga/rhcsa-ex200-exam-labs

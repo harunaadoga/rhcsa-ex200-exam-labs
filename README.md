@@ -4,7 +4,7 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 
 **Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.**
 
-**Tested on:** RHEL 10.2 on Proxmox VE 9.2, built by hand with the [setup guide](./mock-exam/setup.md), and AlmaLinux 10.3 on VirtualBox 7.2.6 with Vagrant 2.4.9 on Ubuntu 26.04, built with the [Vagrant RHCSA lab](./vagrant/README.md). Rocky Linux and AlmaLinux are both rebuilt from the RHEL source, so the same commands work on all three.
+**Tested on:** RHEL 10.2 on Proxmox VE 9.2, using the [setup guide](./mock-exam/setup.md). AlmaLinux 10.3 on VirtualBox 7.2.6 and Vagrant 2.4.9 (Ubuntu 26.04), using the [Vagrant RHCSA lab](./vagrant/README.md).
 
 [![YouTube Playlist](https://img.shields.io/badge/YouTube-RHCSA%20Playlist-red?logo=youtube)](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
@@ -32,7 +32,7 @@ cd rhcsa-ex200-exam-labs/vagrant
 ISO=~/Downloads/AlmaLinux-10.3-x86_64-dvd.iso vagrant up
 ```
 
-You need the AlmaLinux 10 DVD ISO. Full steps, checks and snapshots: [Vagrant RHCSA lab](./vagrant/README.md). On a Mac with Apple Silicon, or to use RHEL or Rocky Linux, build the VMs by hand with the [setup guide](./mock-exam/setup.md).
+You need the AlmaLinux 10 DVD ISO. Full steps, checks and snapshots: [Vagrant RHCSA lab](./vagrant/README.md). On a Mac with Apple Silicon, or for RHEL or Rocky Linux, use the [setup guide](./mock-exam/setup.md).
 
 ## RHEL 9 or RHEL 10 Exam: What's Different
 

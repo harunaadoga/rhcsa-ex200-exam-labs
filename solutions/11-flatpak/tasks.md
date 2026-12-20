@@ -2,6 +2,8 @@
 
 > Run as root on node1. Installing as root installs system-wide.
 >
+> `dnf install` needs a working repo. Rocky Linux and AlmaLinux have one out of the box. On RHEL, either register the system or set up the lab repos first ([lab 06](../06-deploy-maintain/tasks.md), Task 2).
+>
 > On Rocky Linux or AlmaLinux you can still add the RHEL remote, but installing apps from it needs a Red Hat account (`podman login registry.redhat.io`). Flathub works on all three.
 
 ## Task 1: Configure Repositories

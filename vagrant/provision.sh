@@ -4,10 +4,25 @@ set -e
 IP=$1
 NAME=$2
 
-# Lab network on the second network card. The first card is Vagrant's own.
-DEV=$(nmcli -g DEVICE,TYPE device | awk -F: '$2=="ethernet" {print $1}' | sed -n 2p)
+# The repo server needs the DVD and room to copy it. Check before changing anything.
+if [ "$NAME" = "repo" ]; then
+    if ! blkid /dev/sr0 > /dev/null 2>&1; then
+        echo "ERROR: no DVD in the repo VM. Run: vagrant destroy -f repo, then ISO=/path/to/your.iso vagrant up"
+        exit 1
+    fi
+    FREE=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+    if [ "$FREE" -lt 12 ]; then
+        echo "ERROR: the repo VM has ${FREE}GB free on /. It needs at least 12GB to copy the DVD."
+        exit 1
+    fi
+fi
+
+# Lab network on the second network card. The first card is Vagrant's own,
+# the one with the default route.
+NAT=$(ip -4 route show default | awk '{print $5; exit}')
+DEV=$(nmcli -g DEVICE,TYPE device | awk -F: -v n="$NAT" '$2=="ethernet" && $1!=n {print $1; exit}')
 if [ -z "$DEV" ]; then
-    echo "No second network card found."
+    echo "ERROR: no second network card found."
     exit 1
 fi
 for uuid in $(nmcli -g UUID,DEVICE con show | awk -F: -v d="$DEV" '$2==d {print $1}'); do
@@ -41,11 +56,11 @@ grub2-mkconfig -o /boot/grub2/grub.cfg
 
 # Passwords: root and hadoga are both "redhat". Change them if you like.
 echo "root:redhat" | chpasswd
-useradd -G wheel hadoga
+id hadoga > /dev/null 2>&1 || useradd -G wheel hadoga
 echo "hadoga:redhat" | chpasswd
 
 # Lab hostnames (the repo server adds its own in setup-repo.sh)
-if [ "$NAME" != "repo" ]; then
+if [ "$NAME" != "repo" ] && ! grep -q "repo.rhcsa.home" /etc/hosts; then
     cat >> /etc/hosts << 'EOF'
 192.168.70.5   repo.rhcsa.home repo
 192.168.70.10  node1.rhcsa.home node1

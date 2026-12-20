@@ -6,7 +6,7 @@ Builds the whole lab with one command: the repo server, node1 and node2, on Virt
 
 - [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://developer.hashicorp.com/vagrant/install)
 - An x86_64 computer (Intel or AMD). Not Apple Silicon Macs: use [setup.md](../mock-exam/setup.md) with UTM instead
-- About 6 GB of free RAM and 40 GB of free disk
+- About 6GB of free RAM and 40GB of free disk
 - The **AlmaLinux 10 DVD ISO** (x86_64), from [almalinux.org](https://almalinux.org/get-almalinux). The VMs run AlmaLinux 10, and the repo server copies its packages from this ISO, so it must be AlmaLinux too
 
 AlmaLinux 10 is rebuilt from the same source as RHEL 10, so the commands and exam tasks are the same. There's no public RHEL 10 Vagrant box. To practise on RHEL itself, build the VMs by hand with [setup.md](../mock-exam/setup.md).
@@ -16,10 +16,17 @@ AlmaLinux 10 is rebuilt from the same source as RHEL 10, so the commands and exa
 ```bash
 git clone https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 cd rhcsa-ex200-exam-labs/vagrant
-ISO=~/Downloads/AlmaLinux-10.2-x86_64-dvd.iso vagrant up
+ISO=~/Downloads/AlmaLinux-10.3-x86_64-dvd.iso vagrant up
 ```
 
 Use the path and name of your own ISO. The first run takes a while: the repo server copies the packages from the DVD. It ends with `repo server ready`.
+
+Check that both nodes can reach the repo server:
+
+```bash
+vagrant ssh node1 -c "curl -sI http://repo.rhcsa.home/repo/BaseOS/ | head -1"     # HTTP/1.1 200 OK
+vagrant ssh node2 -c "curl -sI http://repo.rhcsa.home/repo/BaseOS/ | head -1"     # HTTP/1.1 200 OK
+```
 
 Then save a snapshot of all three VMs:
 
@@ -56,8 +63,8 @@ Go back to the clean snapshot, then run the prep scripts:
 
 ```bash
 vagrant snapshot restore --no-provision clean
-vagrant ssh node1 -c "curl -sO https://raw.githubusercontent.com/harunaadoga/rhcsa-ex200-exam-labs/main/mock-exam/prep-node1.sh && sudo bash prep-node1.sh"
 vagrant ssh node2 -c "curl -sO https://raw.githubusercontent.com/harunaadoga/rhcsa-ex200-exam-labs/main/mock-exam/prep-node2.sh && sudo bash prep-node2.sh"
+vagrant ssh node1 -c "curl -sO https://raw.githubusercontent.com/harunaadoga/rhcsa-ex200-exam-labs/main/mock-exam/prep-node1.sh && sudo bash prep-node1.sh"
 ```
 
 Then open the [exam](../mock-exam/exam.md) and start a 3 hour timer. Do the exam on the VM consoles, like the real exam: open VirtualBox, select `rhcsa-node1` or `rhcsa-node2`, and click **Show**. Click inside the window to type in it. Press the right `Ctrl` key to get your mouse back.
@@ -82,3 +89,10 @@ bash /root/grade-node2.sh        # on node2
 vagrant halt                     # shut down all three VMs
 vagrant destroy -f               # delete them (your ISO is not touched)
 ```
+
+## If Something Goes Wrong
+
+- **`vagrant up` says your VirtualBox version isn't supported:** install the latest Vagrant from [HashiCorp](https://developer.hashicorp.com/vagrant/install). Some Linux distributions ship an older one.
+- **VirtualBox says VT-x or AMD-V is in use (Linux):** KVM has the CPU. Close other VMs, then run `sudo modprobe -r kvm_intel` (Intel) or `sudo modprobe -r kvm_amd` (AMD), and try again.
+- **The repo VM stops with `no DVD`:** you ran `vagrant up` without `ISO=`. Run `vagrant destroy -f repo`, then the `ISO=... vagrant up` command again.
+- **Anything else in the first build:** run `vagrant destroy -f`, then the `ISO=... vagrant up` command again. If it fails again, [open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues) with the last 30 lines of output.

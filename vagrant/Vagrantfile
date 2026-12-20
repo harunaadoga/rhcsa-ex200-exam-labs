@@ -2,7 +2,15 @@
 # First run:  ISO=/path/to/AlmaLinux-10.x-x86_64-dvd.iso vagrant up
 # See README.md in this folder.
 
+require "fileutils"
+
 ISO = ENV["ISO"] ? File.expand_path(ENV["ISO"]) : nil
+if ISO && !File.file?(ISO)
+  abort "ISO not found: #{ISO}"
+end
+
+# Extra disks are kept in vagrant/.disks
+FileUtils.mkdir_p(File.join(__dir__, ".disks"))
 
 # name => [lab IP, memory in MB, extra disks in GB]
 VMS = {

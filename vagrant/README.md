@@ -1,4 +1,4 @@
-# Vagrant Lab
+# Vagrant RHCSA Lab
 
 Builds the whole lab with one command: the repo server, node1 and node2, on VirtualBox. It does steps 1 to 4 of [setup.md](../mock-exam/setup.md) for you.
 

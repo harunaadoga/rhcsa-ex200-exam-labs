@@ -60,3 +60,7 @@ mount | grep netdir         # shows the NFS mount
 ```
 
 > As root, `ls /mnt/netdir/bobby` says Permission denied. That's normal: the NFS server treats root from other machines as an unknown user. Test as `bobby`, as above.
+
+---
+
+**Survives a reboot?** The resized volume does on its own. autofs keeps working after a reboot only if you enabled the service, not just started it: `systemctl enable --now autofs`.

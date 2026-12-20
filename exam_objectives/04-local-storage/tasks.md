@@ -1,5 +1,7 @@
 # 04 - Configure Local Storage
 
+> Your second disk may be `/dev/sdb` (VirtualBox, VMware, Proxmox, Vagrant) or `/dev/vdb` (KVM, UTM). Check with `lsblk` and use yours.
+
 ## Task 1: LVM Setup
 Create a logical volume named `devops_lv` with 32 extents using /dev/vdb.
 

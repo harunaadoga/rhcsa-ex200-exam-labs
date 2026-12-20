@@ -18,6 +18,7 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 - [RHCSA Exam Objectives (RHEL 9.3)](./docs/exam-objectives-v9.3.md)
 - [Build the Lab in One Command (Vagrant)](./vagrant/README.md)
 - [Mock Exam](./mock-exam/exam.md)
+- [Exam Day Tips](./docs/exam-day.md)
 - [Quick Reference](./docs/quick-reference.md)
 - [Resources](./docs/resources.md)
 

@@ -265,6 +265,8 @@ exit
 ### 15. Root password
 Use the VM console, not SSH. You need to see the screen from the moment it boots.
 
+On the [Vagrant RHCSA lab](../vagrant/README.md), `vagrant ssh node2` followed by `sudo -i` would still get you a root shell, without knowing the root password. Don't use it here: it skips the whole point of the task. Open node2's console in VirtualBox instead.
+
 **Open the GRUB editor (RHEL 9 and 10)**
 1. Reboot the VM from its console.
 2. When the boot menu appears, press the Down arrow to stop the countdown, then Up to go back to the top entry. The top entry is your normal kernel. Don't use the rescue entry.

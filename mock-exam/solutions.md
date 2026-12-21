@@ -339,26 +339,32 @@ dnf repolist                            # BaseOS and AppStream
 ```
 
 ### 18. New logical volume
-**Check your disk name first with `lsblk`.** The commands below use `/dev/sdb`. If your empty 2GB disk is `/dev/vdb` (virt-manager or UTM), change `sdb` to `vdb` before you paste.
+**Find your empty 2GB disk first.** Disk names like `sdb` can change between boots, so don't assume:
+```bash
+lsblk -d -o NAME,SIZE
+```
+Set `DISK` to yours. The commands below use it, so nothing else needs changing:
+```bash
+DISK=/dev/sdb                           # your empty 2GB disk, e.g. /dev/sda, /dev/sdb or /dev/vdb
+```
 
 16MB x 40 = 640MB, so the LVM partition needs more than 640MB.
 > Not sure of the maths? Bash can do it: `echo $((16*40))` prints `640`.
 
 ```bash
-lsblk /dev/sdb
-parted /dev/sdb mklabel gpt
-parted /dev/sdb mkpart lvm 1MiB 801MiB
-parted /dev/sdb set 1 lvm on
+parted $DISK mklabel gpt
+parted $DISK mkpart lvm 1MiB 801MiB
+parted $DISK set 1 lvm on
 udevadm settle
 
-pvcreate /dev/sdb1
-vgcreate -s 16M finance /dev/sdb1
+pvcreate ${DISK}1
+vgcreate -s 16M finance ${DISK}1
 lvcreate -l 40 -n payroll finance
 mkfs.ext3 /dev/finance/payroll
 mkdir -p /mnt/payroll
 vi /etc/fstab
 ```
-Add this line at the end, then save and quit:
+Add this line at the end, then save and quit. A logical volume's path never changes, so it's safe in fstab:
 ```
 /dev/finance/payroll  /mnt/payroll  ext3  defaults  0 0
 ```
@@ -373,25 +379,28 @@ df -hT /mnt/payroll                     # ext3
 ```
 
 ### 19. Swap
+Same disk as Task 18. In a new shell, set `DISK` again first.
 ```bash
-parted /dev/sdb mkpart swap linux-swap 801MiB 1313MiB
+parted $DISK mkpart swap linux-swap 801MiB 1313MiB
 udevadm settle
-mkswap /dev/sdb2
+mkswap ${DISK}2
+blkid -s UUID -o value ${DISK}2         # copy this UUID
 vi /etc/fstab
 ```
-Add this line at the end, then save and quit:
+Add this line at the end with your UUID, then save and quit:
 ```
-/dev/sdb2  swap  swap  defaults  0 0
+UUID=<your-uuid>  swap  swap  defaults  0 0
 ```
-> You can use the UUID instead of the device path. Both work. Run `blkid /dev/sdb2` and use `UUID=<uuid>  swap  swap  defaults  0 0`.
+> Use the UUID, not `/dev/sdb2`. If the disk names change at the next boot, a device name in fstab points at the wrong partition, or at nothing. The UUID always finds the right one.
 
 ```bash
 systemctl daemon-reload
 swapon -a
 
 # Verify
-swapon                                  # /dev/sdb2 512M, plus the existing swap
+swapon --show                           # your new 512M swap, plus any existing swap
 ```
+> On the Vagrant RHCSA lab, node2 has no swap to begin with, so only the new one shows.
 
 ### 20. Tuning profile
 ```bash

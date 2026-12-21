@@ -57,6 +57,8 @@ Where to find it (menu names vary slightly between versions):
 
 ### Reaching the VMs from your computer
 
+SSH is optional. A terminal is just easier to work in than the console: you can copy, paste and scroll. Unless a task asks you to SSH in, use whichever you prefer.
+
 Log in as your user (`hadoga` in this guide), then run `sudo -i`. RHEL blocks root logins with a password over SSH by default.
 
 - If your computer can reach the lab network, SSH to the node's IP: `ssh hadoga@192.168.70.10`

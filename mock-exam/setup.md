@@ -55,6 +55,15 @@ Where to find it (menu names vary slightly between versions):
 - **virt-manager:** Edit > Connection Details > Virtual Networks > **+**, mode **NAT**.
 - **Proxmox:** create a Linux bridge (for example `vmbr1`) with address `192.168.70.1/24` and NAT (masquerade) to your main bridge. Attach the VMs to it.
 
+### Reaching the VMs from your computer
+
+How you SSH in depends on where the lab runs. Log in as your user (`hadoga` in this guide), then run `sudo -i`. RHEL blocks root logins with a password over SSH by default.
+
+- **VMware, UTM or virt-manager:** your computer is on the lab network, so connect directly: `ssh hadoga@192.168.70.10`
+- **Proxmox:** the lab network lives on the Proxmox server, so jump through it: `ssh -J root@<proxmox-ip> hadoga@192.168.70.10`. Use your Proxmox server's own IP.
+- **VirtualBox NAT Network:** your computer can't reach it. Use the VM's console window.
+- **The [Vagrant RHCSA lab](../vagrant/README.md):** use `vagrant ssh node1`, not `ssh`.
+
 ## 2. Create the VMs
 
 | VM | IP | Extra disks |

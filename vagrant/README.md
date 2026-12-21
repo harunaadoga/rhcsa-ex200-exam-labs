@@ -42,11 +42,14 @@ vagrant ssh node1 -c "curl -sI http://repo.rhcsa.home/repo/BaseOS/ | head -1"   
 vagrant ssh node2 -c "curl -sI http://repo.rhcsa.home/repo/BaseOS/ | head -1"     # HTTP/1.1 200 OK
 ```
 
-Then save a snapshot of all three VMs:
+Then shut the VMs down and save a snapshot of all three:
 
 ```bash
+vagrant halt
 vagrant snapshot save clean
 ```
+
+Take the snapshot with the VMs shut down. Restoring it then boots them fresh, which is more reliable than resuming a running VM.
 
 ### On Windows
 

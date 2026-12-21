@@ -106,7 +106,7 @@ Then open the [exam](../mock-exam/exam.md) and start a 3 hour timer. Do the exam
 
 Four things are different from the [setup guide](../mock-exam/setup.md) lab:
 
-- **Task 1:** node1 has two network connections. Fix the one called `lab`. The other one belongs to Vagrant: leave it alone, or `vagrant ssh` stops working.
+- **Task 1:** node1 has two network connections. Fix the one called `lab`. The other one belongs to Vagrant: leave it alone, or `vagrant ssh` stops working. Once task 1 is done, you can work from `vagrant ssh node1` and `sudo -i` instead of the console. Use the console for task 15.
 - **Rebooting:** reboot from inside the VM (`reboot`), never with `vagrant reload` or `vagrant halt` and `vagrant up`. Vagrant sets the hostname back to `node1.rhcsa.home` when it starts a VM, which would undo task 2.
 - **Internet:** the nodes keep internet through Vagrant's network card during the exam. That doesn't change any task or the grading.
 - **Root password:** node1's root password is `redhat`.

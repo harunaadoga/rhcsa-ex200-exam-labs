@@ -8,6 +8,8 @@ Try the [exam](./exam.md) first. Run everything as root unless stated otherwise.
 
 ### 1. Networking
 node1 starts on the wrong network (10.0.0.10), so use the console. Once this is done, SSH works again.
+
+If you built the lab with the [Vagrant RHCSA lab](../vagrant/README.md), the connection is called `lab`. Leave Vagrant's `Wired connection 1` alone. On your own setup, use the name `nmcli con show` gives you.
 ```bash
 nmcli con show                          # note the connection name, e.g. enp1s0
 nmcli con mod "enp1s0" ipv4.method manual \
@@ -29,6 +31,8 @@ You can also use `nmtui` instead. It is available in the exam, and either tool i
 2. Set **IPv4 CONFIGURATION** to **Manual**, then **Show**. Replace the address with `192.168.70.10/24`, set the gateway to `192.168.70.1`, the DNS server to `192.168.70.5` and the search domain to `rhcsa.home`.
 3. Make sure **Automatically connect** is ticked, then choose **OK** and **Back**.
 4. Choose **Activate a connection**, then **Deactivate** and **Activate** your connection to apply the change.
+
+Don't skip step 4. Saving in nmtui doesn't apply anything, and restarting NetworkManager isn't enough either: the old address stays next to the new one. Run `nmcli con up` with your connection name to fix it.
 
 Then run the same verify commands.
 

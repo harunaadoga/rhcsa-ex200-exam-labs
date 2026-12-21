@@ -57,12 +57,12 @@ Where to find it (menu names vary slightly between versions):
 
 ### Reaching the VMs from your computer
 
-How you SSH in depends on where the lab runs. Log in as your user (`hadoga` in this guide), then run `sudo -i`. RHEL blocks root logins with a password over SSH by default.
+Log in as your user (`hadoga` in this guide), then run `sudo -i`. RHEL blocks root logins with a password over SSH by default.
 
-- **VMware, UTM or virt-manager:** your computer is on the lab network, so connect directly: `ssh hadoga@192.168.70.10`
-- **Proxmox:** the lab network lives on the Proxmox server, so jump through it: `ssh -J root@<proxmox-ip> hadoga@192.168.70.10`. Use your Proxmox server's own IP.
-- **VirtualBox NAT Network:** your computer can't reach it. Use the VM's console window.
-- **The [Vagrant RHCSA lab](../vagrant/README.md):** use `vagrant ssh node1`, not `ssh`.
+- If your computer can reach the lab network, SSH to the node's IP: `ssh hadoga@192.168.70.10`
+- If it can't, jump through the machine that can, such as your Proxmox server: `ssh -J root@<proxmox-ip> hadoga@192.168.70.10`
+- With VirtualBox's NAT Network, your computer can't reach the VMs at all, so use the VM's console window
+- On the [Vagrant RHCSA lab](../vagrant/README.md), use `vagrant ssh node1` instead
 
 ## 2. Create the VMs
 

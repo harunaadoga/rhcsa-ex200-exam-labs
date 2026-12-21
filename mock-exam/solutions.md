@@ -467,10 +467,14 @@ flatpak list --app                             # Firefox
 
 ---
 
-## Final check
-```bash
-reboot          # both nodes
-```
-After the reboot, check every task again.
-- 21a: as devops on node2, `podman ps` must show `filebox` running.
-- 21b: `flatpak list --app` must show Firefox.
+## When you finish
+
+1. **Reboot both nodes** from inside each one with `reboot`. Red Hat requires every change to survive a reboot, so anything that doesn't is marked wrong.
+2. **Grade yourself.** Log in as root on each node and run its grader. The prep scripts saved them in `/root`:
+   ```bash
+   bash /root/grade-node1.sh        # on node1
+   bash /root/grade-node2.sh        # on node2
+   ```
+   Each one prints PASS or FAIL for every check, then your score. The node2 grader marks 21a or 21b to match the version of your VMs. To mark the other one, run `EXAM=9 bash /root/grade-node2.sh` or `EXAM=10 bash /root/grade-node2.sh`.
+3. **Fix what failed.** For each FAIL, go back to that task above, compare it with what you did, fix it, and run the grader again.
+4. **Try again from scratch** whenever you like: restore your clean snapshot and run the prep scripts again ([setup guide](./setup.md), step 6, or the [Vagrant RHCSA lab](../vagrant/README.md)).

@@ -79,6 +79,8 @@ The root and `hadoga` passwords are both `redhat`.
 
 Each VM has two network cards. The first is Vagrant's own, for `vagrant ssh`. The second is on the lab network. Leave the first one alone.
 
+Your computer can't reach the lab network (192.168.70.x) directly, so `ssh root@192.168.70.10` won't work from it. Use `vagrant ssh node1` and then `sudo -i`. Inside the lab, the VMs reach each other on 192.168.70.x as normal.
+
 ## The Objective Labs
 
 ```bash

@@ -265,12 +265,14 @@ exit
 ### 15. Root password
 Use the VM console, not SSH. You need to see the screen from the moment it boots.
 
-**Open the GRUB editor (RHEL 9 and 10)**
-1. Reboot the VM from its console.
+On the [Vagrant RHCSA lab](../vagrant/README.md), `vagrant ssh node2` followed by `sudo -i` would still get you a root shell, without knowing the root password. Don't use it here: it skips the whole point of the task. Open node2's console in VirtualBox instead.
+
+**Open the GRUB editor (version 9 and 10)**
+1. Restart the VM. You can't log in yet, so restart it from your hypervisor: in VirtualBox, **Machine > Reset**; in Proxmox, **Reboot** (or **Reset** if it doesn't respond); elsewhere, use the VM's Reset or Restart button. Pressing Ctrl+Alt+Del at the login prompt also works (in VirtualBox: **Input > Keyboard > Insert Ctrl+Alt+Delete**).
 2. When the boot menu appears, press the Down arrow to stop the countdown, then Up to go back to the top entry. The top entry is your normal kernel. Don't use the rescue entry.
 3. Press `e`. Move down to the line that starts with `linux` and press `Ctrl+e` to jump to the end of it.
 
-**RHEL 9: `rd.break`**
+**Version 9 (RHEL, Rocky Linux or AlmaLinux): `rd.break`**
 
 4. Type a space and `rd.break`, then press `Ctrl+x`.
 5. At the `switch_root:/#` prompt:
@@ -283,9 +285,9 @@ exit
 exit
 ```
 
-**RHEL 10: `init=/bin/bash`**
+**Version 10 (RHEL, Rocky Linux or AlmaLinux): `init=/bin/bash`**
 
-On RHEL 10, `rd.break` asks for the root password, so use this instead. It works on RHEL 9 too.
+On version 10, `rd.break` asks for the root password, so use this instead. It works on version 9 too.
 
 4. Type a space and `init=/bin/bash`, then press `Ctrl+x`.
 5. At the `bash-5.2#` prompt:
@@ -465,10 +467,14 @@ flatpak list --app                             # Firefox
 
 ---
 
-## Final check
-```bash
-reboot          # both nodes
-```
-After the reboot, check every task again.
-- 21a: as devops on node2, `podman ps` must show `filebox` running.
-- 21b: `flatpak list --app` must show Firefox.
+## When you finish
+
+1. **Reboot both nodes** from inside each one with `reboot`. Red Hat requires every change to survive a reboot, so anything that doesn't is marked wrong.
+2. **Grade yourself.** Log in as root on each node and run its grader. The prep scripts saved them in `/root`:
+   ```bash
+   bash /root/grade-node1.sh        # on node1
+   bash /root/grade-node2.sh        # on node2
+   ```
+   Each one prints PASS or FAIL for every check, then your score. The node2 grader marks 21a or 21b to match the version of your VMs. To mark the other one, run `EXAM=9 bash /root/grade-node2.sh` or `EXAM=10 bash /root/grade-node2.sh`.
+3. **Fix what failed.** For each FAIL, go back to that task above, compare it with what you did, fix it, and run the grader again.
+4. **Try again from scratch** whenever you like: restore your clean snapshot and run the prep scripts again ([setup guide](./setup.md), step 6, or the [Vagrant RHCSA lab](../vagrant/README.md)).

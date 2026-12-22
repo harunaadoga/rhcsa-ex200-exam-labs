@@ -57,7 +57,7 @@ Everything else, from essential tools to SELinux, is on both.
 | Your exam | Labs | Mock exam |
 |-----------|------|-----------|
 | RHEL 9 | 01 to 10 | Task 21a (containers) |
-| RHEL 10 | 01 to 09, and 11 | Task 21b (Flatpak) |
+| RHEL 10 | 01 to 09, and 11 | Tasks 21b (Flatpak) and 21c (systemd timer) |
 
 Practise on the same major version as your exam: RHEL, Rocky Linux or AlmaLinux 9 for the RHEL 9 exam, 10 for the RHEL 10 exam.
 
@@ -109,7 +109,7 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 
 ## Mock Exam
 
-21 tasks across 2 servers in 3 hours, covering the exam objectives. Task 21 has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak). Take it after you finish the labs.
+21 tasks across 2 servers in 3 hours, covering the exam objectives. Task 21 has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak and a systemd timer). Take it after you finish the labs.
 
 > If a script or task doesn't work on your setup, please [open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues).
 

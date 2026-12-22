@@ -474,6 +474,52 @@ flatpak remotes                                # flathub  system
 flatpak list --app                             # Firefox
 ```
 
+### 21c. RHEL 10: Systemd timer
+
+As root. First, the service:
+```bash
+vi /etc/systemd/system/exam-report.service
+```
+Add these lines, then save and quit:
+```ini
+[Unit]
+Description=Exam report
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/logger "Exam report done"
+```
+Then the timer:
+```bash
+vi /etc/systemd/system/exam-report.timer
+```
+Add these lines, then save and quit:
+```ini
+[Unit]
+Description=Run exam-report every day at 04:30
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+- The timer and the service have the same name, so the timer starts `exam-report.service` without being told.
+- `Persistent=true` runs a missed run at the next boot.
+
+Enable the **timer**, not the service:
+```bash
+systemctl daemon-reload
+systemctl enable --now exam-report.timer
+
+# Verify
+systemctl list-timers exam-report.timer        # NEXT is 04:30
+systemctl start exam-report.service            # run it once by hand
+journalctl -n 20 | grep "Exam report done"
+```
+> Can't remember the format? Run `man systemd.timer` and search for `Persistent`. For the time format, run `man systemd.time`. You can use both in the exam.
+
 ---
 
 ## When you finish
@@ -484,6 +530,6 @@ flatpak list --app                             # Firefox
    bash /root/grade-node1.sh        # on node1
    bash /root/grade-node2.sh        # on node2
    ```
-   Each one prints PASS or FAIL for every check, then your score. The node2 grader marks 21a or 21b to match the version of your VMs. To mark the other one, run `EXAM=9 bash /root/grade-node2.sh` or `EXAM=10 bash /root/grade-node2.sh`.
+   Each one prints PASS or FAIL for every check, then your score. The node2 grader marks 21a (RHEL 9), or 21b and 21c (RHEL 10), to match the version of your VMs. To mark the other version, run `EXAM=9 bash /root/grade-node2.sh` or `EXAM=10 bash /root/grade-node2.sh`.
 3. **Fix what failed.** For each FAIL, go back to that task above, compare it with what you did, fix it, and run the grader again.
 4. **Try again from scratch** whenever you like: restore your clean snapshot and run the prep scripts again ([setup guide](./setup.md), step 6, or the [Vagrant RHCSA lab](../vagrant/README.md)).

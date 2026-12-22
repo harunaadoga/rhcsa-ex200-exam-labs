@@ -59,6 +59,19 @@ if [ "$MAJOR" -ge 10 ]; then
     check "flatpak installed"           "rpm -q flatpak"
     check "flathub remote, system-wide" "flatpak remotes --system --columns=name | grep -qx flathub"
     check "Firefox installed, system-wide" "flatpak list --system --app --columns=application | grep -qx org.mozilla.firefox"
+
+    echo "Task 21c: Systemd timer (RHEL 10)"
+    prop() { systemctl show -p "$1" --value exam-report.timer; }
+    # Run the service once and look for its message in the log
+    START=$(date +%s)
+    systemctl start exam-report.service 2>/dev/null
+    sleep 2
+    check "Service logs the message"    "journalctl -q --since @$START | grep -v ' systemd\\[' | grep -q 'Exam report done'"
+    check "Timer runs exam-report.service" "[ \"\$(prop Unit)\" = exam-report.service ]"
+    check "Timer set to 04:30 every day" "prop TimersCalendar | grep -qF 'OnCalendar=*-*-* 04:30:00 ;'"
+    check "Missed run happens at boot"  "[ \"\$(prop Persistent)\" = yes ]"
+    check "Timer active"                "systemctl is-active exam-report.timer"
+    check "Timer enabled"               "systemctl is-enabled exam-report.timer"
 else
     echo "Task 21a: Rootless container (RHEL 9)"
     DEVOPS_UID=$(id -u devops)

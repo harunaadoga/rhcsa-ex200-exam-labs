@@ -2,7 +2,7 @@
 
 **Time:** 3 hours. **Tasks:** 21.
 
-Task 21 depends on your exam version: **21a** for the RHEL 9 exam, **21b** for the RHEL 10 exam. Do only the one for your version, on VMs of the same major version.
+Task 21 depends on your exam version: **21a** for the RHEL 9 exam, **21b** and **21c** for the RHEL 10 exam. Do only the ones for your version, on VMs of the same major version.
 
 Build the lab first: see [setup](./setup.md).
 
@@ -117,8 +117,8 @@ Using the remaining space on the same disk, create a 512MB swap partition and ac
 **20. Tuning profile**
 Set node2 to use the recommended tuned profile.
 
-**21. Software for your exam version**
-Do only the one for your exam version.
+**21. Tasks for your exam version**
+RHEL 9: do 21a. RHEL 10: do 21b and 21c.
 
 **21a. RHEL 9: Rootless container as a service**
 As user `devops` (already exists, password `flamingo`):
@@ -133,6 +133,13 @@ Containers are not on the RHEL 10 exam. Flatpak is. As root:
 - Install Flatpak
 - Add the `flathub` remote system-wide
 - Install Firefox (`org.mozilla.firefox`) from `flathub` system-wide
+
+**21c. RHEL 10: Systemd timer**
+As root:
+- Create a service named `exam-report.service` that runs `logger "Exam report done"`
+- Create a timer named `exam-report.timer` that runs the service every day at 04:30
+- If node2 is off at 04:30, the missed run must happen when it next boots
+- The timer must start at boot
 
 Practising both? The grader marks the version of your VMs. To grade the other one, run `EXAM=9 bash /root/grade-node2.sh` or `EXAM=10 bash /root/grade-node2.sh`.
 

@@ -10,3 +10,5 @@ A few habits that save marks. None of these are exam questions.
 6. **Use `man` when you forget an option.** `man -k keyword` finds the right page, and `/usr/share/doc` has examples.
 7. **Stuck for more than 10 minutes? Move on** and come back at the end.
 8. **Reboot every system before time runs out**, then check your work again.
+
+**Didn't pass?** Watch [what to do next](https://www.youtube.com/watch?v=0ZYJFrA90FU): how to read your score report, the common mistakes, and a plan for your retake.

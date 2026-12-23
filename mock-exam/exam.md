@@ -131,7 +131,7 @@ As user `devops` (already exists, password `flamingo`):
 **21b. RHEL 10: Flatpak**
 Containers are not on the RHEL 10 exam. Flatpak is. As root:
 - Install Flatpak
-- Add the `flathub` remote system-wide
+- Add the `flathub` remote system-wide, from `https://dl.flathub.org/repo/flathub.flatpakrepo`
 - Install Firefox (`org.mozilla.firefox`) from `flathub` system-wide
 
 **21c. RHEL 10: Systemd timer**

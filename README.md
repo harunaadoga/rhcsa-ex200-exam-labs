@@ -19,6 +19,7 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 - [Build the Lab in One Command (Vagrant)](./vagrant/README.md)
 - [Mock Exam](./mock-exam/exam.md)
 - [Exam Day Tips](./docs/exam-day.md)
+- [Failed the RHCSA? Start Here](https://www.youtube.com/watch?v=0ZYJFrA90FU)
 - [Quick Reference](./docs/quick-reference.md)
 - [Resources](./docs/resources.md)
 

@@ -343,7 +343,7 @@ dnf repolist                            # BaseOS and AppStream
 ```bash
 lsblk -d -o NAME,SIZE
 ```
-Set `DISK` to yours. The commands below use it, so nothing else needs changing:
+Setting `DISK` is optional. It lets you paste the commands below as they are. If you know your disk name, type it instead: `/dev/sdb` for `$DISK`, and `/dev/sdb1` for `${DISK}1`.
 ```bash
 DISK=/dev/sdb                           # your empty 2GB disk, e.g. /dev/sda, /dev/sdb or /dev/vdb
 ```
@@ -354,6 +354,8 @@ DISK=/dev/sdb                           # your empty 2GB disk, e.g. /dev/sda, /d
 `parted` takes a start and an end, not a size. `1MiB 801MiB` makes an 800MiB partition:
 - It starts at 1MiB, not 0, to leave room for the partition table.
 - 800MiB is 640MB plus some spare, because LVM uses a little space for itself. At exactly 640MB, only 39 extents fit.
+
+> Prefer `fdisk`? It works just as well. Watch [Part 4 of the playlist](https://www.youtube.com/watch?v=5jbNvO2RR1U&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI), where I use it for LVM and swap. The sizes to use here are `+800M` for LVM and `+512M` for swap.
 
 ```bash
 parted $DISK mklabel gpt
@@ -383,7 +385,7 @@ df -hT /mnt/payroll                     # ext3
 ```
 
 ### 19. Swap
-Same disk as Task 18. In a new shell, set `DISK` again first.
+Same disk as Task 18. If you set `DISK`, set it again in a new shell.
 
 The swap starts where the LVM partition ends: 801MiB + 512MiB = 1313MiB.
 ```bash

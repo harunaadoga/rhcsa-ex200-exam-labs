@@ -18,6 +18,7 @@ Free, hands-on practice labs for the **Red Hat Certified System Administrator (R
 - [RHCSA Exam Objectives (RHEL 9.3)](./docs/exam-objectives-v9.3.md)
 - [Build the Lab in One Command (Vagrant)](./vagrant/README.md)
 - [Mock Exam](./mock-exam/exam.md)
+- [▶ Watch Me Solve the Full Mock Exam on RHEL 10](https://www.youtube.com/watch?v=dCsnTt0gIVs)
 - [Exam Day Tips](./docs/exam-day.md)
 - [Failed the RHCSA? Start Here](https://www.youtube.com/watch?v=0ZYJFrA90FU)
 - [Quick Reference](./docs/quick-reference.md)
@@ -109,6 +110,8 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 ---
 
 ## Mock Exam
+
+▶ **[Watch me solve all 21 tasks on RHEL 10](https://www.youtube.com/watch?v=dCsnTt0gIVs)**. Try the exam yourself first, then compare.
 
 21 tasks across 2 servers in 3 hours, covering the exam objectives. Task 21 has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak and a systemd timer). Take it after you finish the labs.
 

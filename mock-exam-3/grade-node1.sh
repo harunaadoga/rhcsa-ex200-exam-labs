@@ -26,7 +26,7 @@ check "IP 192.168.70.10/24"          "ip -4 addr | grep -q 'inet 192.168.70.10/2
 check "Starts by itself"             "[ \"\$(nmcli -g connection.autoconnect con show \"$CON\")\" = yes ]"
 check "Gateway on 192.168.70.0/24"   "ip route | grep -q '^default via 192\.168\.70\.'"
 check "DNS 192.168.70.5"             "grep -q '^nameserver 192.168.70.5' /etc/resolv.conf"
-check "DNS search rhcsa.home"        "grep -q '^search.*rhcsa.home' /etc/resolv.conf"
+check "DNS search rhcsa.home"        "nmcli -g ipv4.dns-search con show \"$CON\" | grep -qw rhcsa.home"
 
 echo "Task 2: Name resolution"
 check "db.rhcsa.home is 192.168.70.20" "[ \"\$(getent ahostsv4 db.rhcsa.home | awk '{print \$1; exit}')\" = 192.168.70.20 ]"

@@ -20,17 +20,19 @@ shadow() { awk -F: -v u="$1" -v f="$2" '$1==u {print $f}' /etc/shadow; }
 [ "$(id -u)" -eq 0 ] || { echo "Run as root"; exit 1; }
 
 echo "Task 1: Networking and hostname"
+DEV=$(ip -4 -o addr show | awk '/ 192\.168\.70\.10\// {print $2; exit}')
+CON=$(nmcli -g GENERAL.CONNECTION device show "$DEV" 2>/dev/null)
 check "IPv4 192.168.70.10/24"        "ip -4 addr | grep -q 'inet 192.168.70.10/24'"
 check "Old address is gone"          "! ip -4 addr | grep -q 'inet 10.0.0.10/'"
 check "Gateway on 192.168.70.0/24"   "ip route | grep -q '^default via 192\.168\.70\.'"
 check "DNS 192.168.70.5"             "grep -q '^nameserver 192.168.70.5' /etc/resolv.conf"
-check "DNS search rhcsa.home"        "grep -q '^search.*rhcsa.home' /etc/resolv.conf"
+check "DNS search rhcsa.home"        "nmcli -g ipv4.dns-search con show \"$CON\" | grep -qw rhcsa.home"
 check "Hostname alpha.rhcsa.home"    "[ \"\$(hostnamectl hostname)\" = alpha.rhcsa.home ]"
 
 echo "Task 2: Software"
 check "BaseOS repo configured"       "grep -rq 'repo.rhcsa.home/repo/BaseOS' /etc/yum.repos.d/"
 check "AppStream repo configured"    "grep -rq 'repo.rhcsa.home/repo/AppStream' /etc/yum.repos.d/"
-check "Repos work"                   "dnf -q makecache"
+check "Repos work"                   "grep -rq repo.rhcsa.home/repo/BaseOS /etc/yum.repos.d/ && dnf -q makecache"
 check "zip installed"                "rpm -q zip"
 check "tree removed"                 "! rpm -q tree"
 

@@ -31,6 +31,17 @@ cat /etc/resolv.conf
 hostname
 ```
 
+**Prefer `nmcli`, or nmtui isn't working?** These commands do the same job. Use your connection name:
+```bash
+nmcli con mod "enp1s0" ipv4.method manual \
+  ipv4.addresses 192.168.70.10/24 \
+  ipv4.gateway 192.168.70.1 \
+  ipv4.dns 192.168.70.5 \
+  ipv4.dns-search rhcsa.home \
+  connection.autoconnect yes
+nmcli con up "enp1s0"
+```
+
 ### 2. Software
 ```bash
 vi /etc/yum.repos.d/rhcsa.repo

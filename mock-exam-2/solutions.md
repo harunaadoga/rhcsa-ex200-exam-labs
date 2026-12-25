@@ -295,7 +295,28 @@ systemctl get-default                   # multi-user.target
 ```
 
 ### Repositories
-Create the same repo file as in task 2 on node2.
+node2 has no repositories, so `dnf install` fails until you add them. On node2:
+```bash
+vi /etc/yum.repos.d/rhcsa.repo
+```
+Add these lines, then save and quit:
+```ini
+[BaseOS]
+name=BaseOS
+baseurl=http://repo.rhcsa.home/repo/BaseOS/
+enabled=1
+gpgcheck=0
+
+[AppStream]
+name=AppStream
+baseurl=http://repo.rhcsa.home/repo/AppStream/
+enabled=1
+gpgcheck=0
+```
+```bash
+# Verify
+dnf repolist                            # BaseOS and AppStream
+```
 
 ### 18. Logical volume with XFS
 Find the empty 2GB disk. Its name can change between boots:

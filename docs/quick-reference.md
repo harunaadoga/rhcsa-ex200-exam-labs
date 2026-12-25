@@ -51,7 +51,9 @@ tuned-adm recommend                     # recommended tuning profile
 tuned-adm profile <profile>             # set profile
 nice -n 19 command &                    # start with niceness
 renice -n 10 -p <PID>                   # change niceness
-mkdir -p /var/log/journal               # persistent journal
+mkdir -p /var/log/journal               # persistent journal: run all three
+systemctl restart systemd-journald
+journalctl --flush
 journalctl -u httpd                     # logs for a service
 scp file user@host:/path                # secure copy
 ```

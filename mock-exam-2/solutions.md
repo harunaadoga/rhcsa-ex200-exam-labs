@@ -113,6 +113,9 @@ Add this line at the end, then save and quit:
 ```bash
 # Verify
 su - maya
+```
+Wait for maya's prompt, then:
+```bash
 sudo whoami                             # root, no password asked
 exit
 ```
@@ -130,6 +133,9 @@ umask 027
 ```bash
 # Verify
 su - noah
+```
+Wait for noah's prompt, then:
+```bash
 touch testfile
 mkdir testdir
 ls -l                                   # rw-r----- and rwxr-x---
@@ -207,6 +213,7 @@ crontab -l -u noah
 ```bash
 mkdir -p /var/log/journal
 systemctl restart systemd-journald
+journalctl --flush                      # start saving to disk now
 
 # Verify
 ls /var/log/journal                     # a folder with a long name
@@ -237,8 +244,15 @@ From node2, `curl http://alpha.rhcsa.home` works too.
 As maya, not root:
 ```bash
 su - maya
+```
+Wait for maya's prompt, then run these one at a time:
+```bash
 ssh-keygen                              # press Enter for all prompts
+```
+```bash
 ssh-copy-id hadoga@node2                # enter hadoga's password once
+```
+```bash
 scp /etc/hosts hadoga@node2:/home/hadoga/hosts.node1
 
 # Verify
@@ -259,6 +273,7 @@ repo.rhcsa.home:/home/netuser1  /mnt/projects  nfs  ro  0 0
 ```bash
 systemctl daemon-reload
 mount -a
+findmnt --verify                        # must show no errors
 
 # Verify
 mount | grep projects                   # ro is in the options
@@ -323,8 +338,9 @@ Find the empty 2GB disk. Its name can change between boots:
 ```bash
 lsblk
 ```
-The examples use `/dev/sdb`. Use your own disk name. Plan the space first: 60 extents of 8MB is 480MB, and task 19 needs another 256MB, so make the LVM partition 800MB. Task 20 needs 300MB on the same disk.
+Plan the space first: 60 extents of 8MB is 480MB, and task 19 needs another 256MB, so make the LVM partition 800MB. Task 20 needs 300MB on the same disk.
 ```bash
+# Replace sdb with your empty disk, e.g. sdc or vdb, in every command below
 fdisk /dev/sdb
 ```
 - `g` for a new GPT partition table. Only on an empty disk: it wipes everything.
@@ -333,7 +349,9 @@ fdisk /dev/sdb
 - `p` to check, then `w` to save
 
 ```bash
-lsblk                                   # sdb1 is 800M, sdb2 is 300M
+lsblk                                   # partition 1 is 800M, partition 2 is 300M
+
+# Replace sdb1 with your 800M partition
 pvcreate /dev/sdb1
 vgcreate -s 8M research /dev/sdb1
 lvcreate -l 60 -n results research
@@ -349,12 +367,14 @@ UUID=<your-uuid>  /mnt/results  xfs  defaults  0 0
 ```bash
 systemctl daemon-reload
 mount -a
+findmnt --verify                        # must show no errors
 
 # Verify
 vgdisplay research | grep "PE Size"     # 8.00 MiB
 lvs                                     # 480.00m
 df -hT /mnt/results                     # xfs
 ```
+> `findmnt --verify` shows an `[E]` line? Fix it before you reboot, or node2 may not boot.
 
 ### 19. Swap on a logical volume
 ```bash
@@ -369,6 +389,7 @@ Add this line, then save and quit. A logical volume's path never changes, so it'
 ```bash
 systemctl daemon-reload
 swapon -a
+findmnt --verify                        # must show no errors
 
 # Verify
 swapon --show                           # 256M, plus any swap you already had
@@ -378,7 +399,12 @@ swapon --show                           # 256M, plus any swap you already had
 You made the partition in task 18. The label must be in capitals.
 ```bash
 dnf install -y dosfstools
+lsblk                                   # find your 300M partition, e.g. sdb2 or sdc2
+```
+```bash
+# Replace sdb2 with your 300M partition
 mkfs.vfat -n USBDATA /dev/sdb2
+lsblk -f                                # it must show vfat and USBDATA
 mkdir -p /mnt/usbdata
 vi /etc/fstab
 ```
@@ -389,10 +415,12 @@ LABEL=USBDATA  /mnt/usbdata  vfat  defaults  0 0
 ```bash
 systemctl daemon-reload
 mount -a
+findmnt --verify                        # must show no errors
 
 # Verify
 df -hT /mnt/usbdata                     # vfat
 ```
+> `findmnt --verify` shows an `[E]` line? Fix it before you reboot, or node2 may not boot.
 
 ### 21. Extend a logical volume
 ```bash
@@ -455,6 +483,9 @@ dnf install -y flatpak
 As hadoga, with `--user` on every command:
 ```bash
 su - hadoga
+```
+Wait for hadoga's prompt, then:
+```bash
 flatpak remote-add --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --user -y flathub org.mozilla.firefox
 
@@ -509,3 +540,19 @@ journalctl -n 20 | grep "Health check done"
 2. **Grade yourself.** As root, run `bash /root/grade-node1.sh` on node1 and `bash /root/grade-node2.sh` on node2. Keep node2 running while you grade node1, because task 14 logs in to it.
 3. **Fix what failed** and grade again. Check names and paths first.
 4. **Ready for more?** Try [Mock Exam 3](../mock-exam-3/exam.md).
+
+### node2 stuck in emergency mode after a reboot?
+A line in `/etc/fstab` points at something that isn't there. On the console, enter the root password (`flamingo`), then:
+```bash
+findmnt --verify                        # [E] shows the wrong line
+lsblk -f                                # the real UUIDs and labels
+```
+- Wrong UUID, label or path: fix it with `vi /etc/fstab`.
+- The partition has no filesystem or label: format it, as in its task. Only do this on the new partition you made.
+
+```bash
+systemctl daemon-reload
+mount -a
+findmnt --verify                        # must show no errors
+reboot
+```

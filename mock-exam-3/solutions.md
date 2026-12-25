@@ -151,6 +151,9 @@ chmod 660 /srv/ops/plan.txt
 
 # Verify
 su - ana
+```
+Wait for ana's prompt, then:
+```bash
 echo "checked" >> /srv/ops/plan.txt
 cat /srv/ops/plan.txt
 exit
@@ -293,6 +296,9 @@ systemctl enable --now autofs
 
 # Verify
 su - bobby
+```
+Wait for bobby's prompt, then:
+```bash
 pwd                                     # /nethome/bobby
 exit
 ```
@@ -331,7 +337,28 @@ cat /archive/important.txt              # keep this file
 > Fixing only the password isn't enough. The relabel needs a normal boot, and the bad fstab line still stops it. After you change fstab, always run `mount -a` before you reboot, so you see the mistake while you can still fix it.
 
 ### Repositories
-Create `/etc/yum.repos.d/rhcsa.repo` on node2 with BaseOS and AppStream, like task 3 in [Mock Exam 1](../mock-exam/solutions.md).
+node2 has no repositories, so `dnf install` fails until you add them. On node2:
+```bash
+vi /etc/yum.repos.d/rhcsa.repo
+```
+Add these lines, then save and quit:
+```ini
+[BaseOS]
+name=BaseOS
+baseurl=http://repo.rhcsa.home/repo/BaseOS/
+enabled=1
+gpgcheck=0
+
+[AppStream]
+name=AppStream
+baseurl=http://repo.rhcsa.home/repo/AppStream/
+enabled=1
+gpgcheck=0
+```
+```bash
+# Verify
+dnf repolist                            # BaseOS and AppStream
+```
 
 ### 19. Extend a full volume group
 Find the empty 2GB disk. Its name can change between boots:
@@ -339,8 +366,9 @@ Find the empty 2GB disk. Its name can change between boots:
 lsblk
 vgs datavg                              # about 120MB free, not enough
 ```
-The examples use `/dev/sdb`. Use your own disk name. Tasks 19 and 20 share this disk, so make all three partitions now:
+Tasks 19 and 20 share this disk, so make all three partitions now:
 ```bash
+# Replace sdb with your empty disk, e.g. sdc or vdb, in every command below
 fdisk /dev/sdb
 ```
 - `g` for a new GPT partition table. Only on an empty disk: it wipes everything.
@@ -350,6 +378,9 @@ fdisk /dev/sdb
 - `p` to check, then `w` to save
 
 ```bash
+lsblk                                   # partitions 1, 2 and 3 are 400M, 300M and 700M
+
+# Replace sdb1 with your 400M partition
 pvcreate /dev/sdb1
 vgextend datavg /dev/sdb1
 lvextend -r -L 1300M /dev/datavg/archivelv
@@ -363,15 +394,18 @@ cat /archive/important.txt              # keep this file
 ### 20. Swap and a new volume group
 The swap:
 ```bash
+# Replace sdb2 with your 300M partition
 mkswap /dev/sdb2
 blkid /dev/sdb2                         # copy the UUID
 ```
 The volume group. 20 extents of 32MB is 640MB, which fits in 700MB:
 ```bash
+# Replace sdb3 with your 700M partition
 pvcreate /dev/sdb3
 vgcreate -s 32M media /dev/sdb3
 lvcreate -l 20 -n videos media
 mkfs.ext4 -L VIDEOS /dev/media/videos
+lsblk -f                                # videos must show ext4 and VIDEOS
 mkdir -p /mnt/videos
 vi /etc/fstab
 ```
@@ -384,11 +418,13 @@ LABEL=VIDEOS  /mnt/videos  ext4  defaults  0 0
 systemctl daemon-reload
 swapon -a
 mount -a
+findmnt --verify                        # must show no errors
 
 # Verify
 swapon --show                           # 300M, plus any swap you already had
 df -hT /mnt/videos                      # ext4
 ```
+> `findmnt --verify` shows an `[E]` line? Fix it before you reboot, or node2 may not boot.
 
 ### 21. Boot loader
 ```bash
@@ -501,3 +537,19 @@ systemctl list-timers cleanup.timer     # NEXT is Sunday at 03:00
 2. **Grade yourself.** As root, run `bash /root/grade-node1.sh` on node1 and `bash /root/grade-node2.sh` on node2.
 3. **Fix what failed** and grade again. Check names and paths first.
 4. **Passed all three mock exams?** Read the [exam day tips](../docs/exam-day.md).
+
+### node2 stuck in emergency mode after a reboot?
+A line in `/etc/fstab` points at something that isn't there. On the console, enter the root password (`flamingo`), then:
+```bash
+findmnt --verify                        # [E] shows the wrong line
+lsblk -f                                # the real UUIDs and labels
+```
+- Wrong UUID, label or path: fix it with `vi /etc/fstab`.
+- The partition has no filesystem or label: format it, as in its task. Only do this on the new partition you made.
+
+```bash
+systemctl daemon-reload
+mount -a
+findmnt --verify                        # must show no errors
+reboot
+```

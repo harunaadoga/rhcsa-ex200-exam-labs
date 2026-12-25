@@ -77,6 +77,7 @@ systemctl is-active NetworkManager
 ```bash
 mkdir -p /var/log/journal
 systemctl restart systemd-journald
+journalctl --flush          # start saving to disk now
 
 # Verify
 ls /var/log/journal/        # a directory named after the machine ID appears

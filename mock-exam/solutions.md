@@ -13,7 +13,9 @@ node1 starts on the wrong network (10.0.0.10), so use the console. Once this is 
 
 If you built the lab with the [Vagrant RHCSA lab](../vagrant/README.md), the connection is called `lab`. Leave Vagrant's `Wired connection 1` alone. On your own setup, use the name `nmcli con show` gives you.
 ```bash
-nmcli con show                          # note the connection name, e.g. enp1s0
+nmcli con show        # find your connection name, e.g. ens18, enp1s0 or lab
+
+# Replace enp1s0 with your connection name in both commands
 nmcli con mod "enp1s0" ipv4.method manual \
   ipv4.addresses 192.168.70.10/24 \
   ipv4.gateway 192.168.70.1 \

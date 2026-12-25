@@ -53,13 +53,14 @@ df -h /mnt/devops_lv
 
 ```bash
 mkswap /dev/vdb2
+blkid -s UUID -o value /dev/vdb2        # copy this UUID
 vi /etc/fstab
 ```
-Add this line at the end, then save and quit:
+Add this line at the end with your UUID, then save and quit:
 ```
-/dev/vdb2  swap  swap  defaults  0 0
+UUID=<your-uuid>  swap  swap  defaults  0 0
 ```
-> You can use the UUID instead of the device path. Both work. Run `blkid /dev/vdb2` and use `UUID=<uuid>  swap  swap  defaults  0 0`.
+> Use the UUID, not `/dev/vdb2`. Disk names can change between boots, and then a device name in fstab points at the wrong partition, or at nothing.
 
 ```bash
 systemctl daemon-reload

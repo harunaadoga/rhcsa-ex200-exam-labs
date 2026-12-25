@@ -119,6 +119,8 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 2. [Exam](./mock-exam/exam.md)
 3. [Solutions](./mock-exam/solutions.md)
 
+**Coming next:** [Mock Exam 2](./mock-exam-2/exam.md) and [Mock Exam 3](./mock-exam-3/exam.md). You can try them now, but they're still being tested.
+
 ---
 ## Staying Up to Date
 

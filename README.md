@@ -1,6 +1,6 @@
 # RHCSA EX200 Exam Labs
 
-Free hands-on labs for the RHCSA (EX200), with a video for every lab and a full mock exam that marks your work.
+Free hands-on labs for the RHCSA (EX200), with a video for every lab and full mock exams that mark your work.
 
 Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.
 
@@ -13,7 +13,7 @@ Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.
 |---|---|
 | Build the lab | [One command with Vagrant](./vagrant/README.md) or [set it up yourself](./mock-exam/setup.md) |
 | Learn each topic | [11 labs with videos](#exam-objectives) |
-| Test yourself | [Mock exam](./mock-exam/exam.md), then [watch me solve it](https://www.youtube.com/watch?v=dCsnTt0gIVs) |
+| Test yourself | [Mock exams](#mock-exams), then [watch me solve the first one](https://www.youtube.com/watch?v=dCsnTt0gIVs) |
 | Get ready for exam day | [Exam day tips](./docs/exam-day.md) |
 | Try again after a fail | [Start here](https://www.youtube.com/watch?v=0ZYJFrA90FU) |
 | Ask a question | [Discussions](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/discussions) |
@@ -52,10 +52,10 @@ Everything else, from essential tools to SELinux, is on both.
 
 **Which labs to do:**
 
-| Your exam | Labs | Mock exam |
+| Your exam | Labs | Mock exams |
 |-----------|------|-----------|
-| RHEL 9 | 01 to 10 | Task 21a (containers) |
-| RHEL 10 | 01 to 09, and 11 | Tasks 21b (Flatpak) and 21c (systemd timer) |
+| RHEL 9 | 01 to 10 | Containers task |
+| RHEL 10 | 01 to 09, and 11 | Flatpak and timer tasks |
 
 Practise on the same major version as your exam: RHEL, Rocky Linux or AlmaLinux 9 for the RHEL 9 exam, 10 for the RHEL 10 exam.
 
@@ -85,7 +85,7 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 2. Work through each objective in order
 3. Try every task **before** opening the solution
 4. Watch the matching video if you get stuck
-5. Finish with the mock exam
+5. Finish with the mock exams
 
 ---
 
@@ -107,19 +107,19 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 
 ---
 
-## Mock Exam
+## Mock Exams
 
-▶ **[Watch me solve all 21 tasks on RHEL 10](https://www.youtube.com/watch?v=dCsnTt0gIVs)**. Try the exam yourself first, then compare.
+Each one is 3 hours across 2 servers, and marks your work at the end. Take them after you finish the labs, in this order:
 
-21 tasks across 2 servers in 3 hours, covering the exam objectives. Task 21 has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak and a systemd timer). Take it after you finish the labs.
+| # | What it's like | Exam | Solutions | Video |
+|---|---|---|---|---|
+| 1 | 21 tasks. Start here | [Exam](./mock-exam/exam.md) | [Solutions](./mock-exam/solutions.md) | [▶ Watch](https://www.youtube.com/watch?v=dCsnTt0gIVs) |
+| 2 | 22 tasks, and different skills: scripts, sudo, SSH keys, NFS, swap on LVM | [Exam](./mock-exam-2/exam.md) | [Solutions](./mock-exam-2/solutions.md) | Coming soon |
+| 3 | 22 tasks. The hardest: find what's broken and fix it. **Still being tested** | [Exam](./mock-exam-3/exam.md) | [Solutions](./mock-exam-3/solutions.md) | Coming soon |
+
+All three use the same 3 VMs: see the [setup guide](./mock-exam/setup.md). The last task has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak and a systemd timer).
 
 > If a script or task doesn't work on your setup, please [open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues).
-
-1. [Setup](./mock-exam/setup.md): 3 VMs and 3 scripts
-2. [Exam](./mock-exam/exam.md)
-3. [Solutions](./mock-exam/solutions.md)
-
-**Coming next:** [Mock Exam 2](./mock-exam-2/exam.md) and [Mock Exam 3](./mock-exam-3/exam.md). You can try them now, but they're still being tested.
 
 ---
 ## Staying Up to Date

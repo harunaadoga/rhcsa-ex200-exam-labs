@@ -56,7 +56,9 @@ Add `--user` to every command. It uses `hadoga`'s own Flatpak installation, in `
 
 ```bash
 su - hadoga
-
+```
+Wait for hadoga's prompt, then:
+```bash
 # 3.1 Add the repository for hadoga only
 flatpak remote-add --user --if-not-exists flathub-user https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remotes --user                          # flathub-user

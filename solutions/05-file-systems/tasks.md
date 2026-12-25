@@ -51,6 +51,9 @@ systemctl enable --now autofs
 ### Verify
 ```bash
 su - bobby
+```
+Wait for bobby's prompt, then:
+```bash
 pwd                         # /mnt/netdir/bobby
 touch testfile
 ls -l

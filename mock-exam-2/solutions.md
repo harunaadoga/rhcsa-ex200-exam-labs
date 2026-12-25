@@ -22,13 +22,6 @@ nmtui
 Saving in nmtui doesn't apply anything. Bring the connection up, with your connection name:
 ```bash
 nmcli con up "enp1s0"
-hostnamectl set-hostname alpha.rhcsa.home
-
-# Verify
-ip addr show                            # 192.168.70.10/24, and no 10.0.0.10
-ip route
-cat /etc/resolv.conf
-hostname
 ```
 
 **Prefer `nmcli`, or nmtui isn't working?** These commands do the same job:
@@ -43,6 +36,17 @@ nmcli con mod "enp1s0" ipv4.method manual \
   ipv4.dns-search rhcsa.home \
   connection.autoconnect yes
 nmcli con up "enp1s0"
+```
+
+**Then set the hostname**, whichever way you did the networking:
+```bash
+hostnamectl set-hostname alpha.rhcsa.home
+
+# Verify
+ip addr show                            # 192.168.70.10/24, and no 10.0.0.10
+ip route
+cat /etc/resolv.conf
+hostname                                # alpha.rhcsa.home
 ```
 
 ### 2. Software

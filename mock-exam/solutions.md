@@ -255,6 +255,9 @@ systemctl enable --now autofs
 
 # Verify
 su - netuser1
+```
+Wait for netuser1's prompt, then:
+```bash
 pwd                                     # /remotehome/netuser1
 touch testfile
 exit
@@ -545,4 +548,5 @@ journalctl -n 20 | grep "Exam report done"
    Each one prints PASS or FAIL for every check, then your score. The node2 grader marks 21a (RHEL 9), or 21b and 21c (RHEL 10), to match the version of your VMs. To mark the other version, run `EXAM=9 bash /root/grade-node2.sh` or `EXAM=10 bash /root/grade-node2.sh`.
 3. **Fix what failed.** For each FAIL, go back to that task above, compare it with what you did, fix it, and run the grader again. Check names and paths first: `doc_back.tar.gz` instead of `doc_backup.tar.gz` is a FAIL, even if the archive is fine.
 4. **Try again from scratch** whenever you like: restore your clean snapshot and run the prep scripts again ([setup guide](./setup.md), step 6, or the [Vagrant RHCSA lab](../vagrant/README.md)).
-5. **Passed everything?** Watch [what to do after the RHCSA](https://www.youtube.com/watch?v=eETayd2N5Pg).
+5. **Next:** try [Mock Exam 2](../mock-exam-2/exam.md).
+6. **Passed everything?** Watch [what to do after the RHCSA](https://www.youtube.com/watch?v=eETayd2N5Pg).

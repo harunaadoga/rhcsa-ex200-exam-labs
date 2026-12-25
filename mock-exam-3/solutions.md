@@ -27,8 +27,11 @@ nmcli con show "enp1s0" | grep autoconnect:      # yes
 cat /etc/resolv.conf
 ```
 
-**Prefer `nmcli`, or nmtui isn't working?** These commands do the same job. Use your connection name:
+**Prefer `nmcli`, or nmtui isn't working?** These commands do the same job:
 ```bash
+nmcli con show        # find your connection name, e.g. ens18, enp1s0 or lab
+
+# Replace enp1s0 with your connection name in both commands
 nmcli con mod "enp1s0" ipv4.method manual \
   ipv4.addresses 192.168.70.10/24 \
   ipv4.gateway 192.168.70.1 \

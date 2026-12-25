@@ -1,5 +1,7 @@
 # RHCSA EX200 Mock Exam 3
 
+> Still being tested. Found a problem? [Open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues).
+
 **Time:** 3 hours. **Tasks:** 22.
 
 The hardest of the three. Several things on these servers are already broken, and you have to find out why. Do [Mock Exam 1](../mock-exam/exam.md) and [Mock Exam 2](../mock-exam-2/exam.md) first.

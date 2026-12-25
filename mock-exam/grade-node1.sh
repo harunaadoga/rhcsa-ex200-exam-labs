@@ -18,10 +18,12 @@ pw() {
 [ "$(id -u)" -eq 0 ] || { echo "Run as root"; exit 1; }
 
 echo "Task 1: Networking"
+DEV=$(ip -4 -o addr show | awk '/ 192\.168\.70\.10\// {print $2; exit}')
+CON=$(nmcli -g GENERAL.CONNECTION device show "$DEV" 2>/dev/null)
 check "IP 192.168.70.10/24"       "ip -4 addr | grep -q 'inet 192.168.70.10/24'"
 check "Gateway on 192.168.70.0/24"  "ip route | grep -q '^default via 192\.168\.70\.'"
 check "DNS 192.168.70.5"          "grep -q '^nameserver 192.168.70.5' /etc/resolv.conf"
-check "DNS search rhcsa.home"     "grep -q '^search.*rhcsa.home' /etc/resolv.conf"
+check "DNS search rhcsa.home"     "nmcli -g ipv4.dns-search con show \"$CON\" | grep -qw rhcsa.home"
 
 echo "Task 2: Hostname"
 check "Hostname servera.rhcsa.home" "[ \"\$(hostnamectl hostname)\" = servera.rhcsa.home ]"
@@ -29,7 +31,7 @@ check "Hostname servera.rhcsa.home" "[ \"\$(hostnamectl hostname)\" = servera.rh
 echo "Task 3: Repositories"
 check "BaseOS repo configured"    "grep -rq 'repo.rhcsa.home/repo/BaseOS' /etc/yum.repos.d/"
 check "AppStream repo configured" "grep -rq 'repo.rhcsa.home/repo/AppStream' /etc/yum.repos.d/"
-check "Repos work"                "dnf -q makecache"
+check "Repos work"                "grep -rq repo.rhcsa.home/repo/BaseOS /etc/yum.repos.d/ && dnf -q makecache"
 
 echo "Task 4: Users and groups"
 check "Group teamgrp exists"      "getent group teamgrp"

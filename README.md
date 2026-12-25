@@ -1,28 +1,24 @@
 # RHCSA EX200 Exam Labs
 
-Free, hands-on practice labs for the **Red Hat Certified System Administrator (RHCSA)** exam (EX200), organised by the official exam objectives. Every lab has a matching video walkthrough on YouTube.
+Free hands-on labs for the RHCSA (EX200), with a video for every lab and a full mock exam that marks your work.
 
-**Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.**
-
-**Tested on:** RHEL 10.2 on Proxmox VE 9.2, using the [setup guide](./mock-exam/setup.md). AlmaLinux 10.3 on VirtualBox 7.2.6 and Vagrant 2.4.9 (Ubuntu 26.04), using the [Vagrant RHCSA lab](./vagrant/README.md).
+Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.
 
 [![YouTube Playlist](https://img.shields.io/badge/YouTube-RHCSA%20Playlist-red?logo=youtube)](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
----
+## Start Here
 
-## Quick Links
+| You want to | Go to |
+|---|---|
+| Build the lab | [One command with Vagrant](./vagrant/README.md) or [set it up yourself](./mock-exam/setup.md) |
+| Learn each topic | [11 labs with videos](#exam-objectives) |
+| Test yourself | [Mock exam](./mock-exam/exam.md), then [watch me solve it](https://www.youtube.com/watch?v=dCsnTt0gIVs) |
+| Get ready for exam day | [Exam day tips](./docs/exam-day.md) |
+| Try again after a fail | [Start here](https://www.youtube.com/watch?v=0ZYJFrA90FU) |
+| Ask a question | [Discussions](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/discussions) |
 
-- [Free RHCSA Hands-on YouTube Playlist](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI)
-- [Official RHCSA Exam Objectives (RHEL 10)](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam)
-- [RHCSA Exam Objectives (RHEL 9.3)](./docs/exam-objectives-v9.3.md)
-- [Build the Lab in One Command (Vagrant)](./vagrant/README.md)
-- [Mock Exam](./mock-exam/exam.md)
-- [▶ Watch Me Solve the Full Mock Exam on RHEL 10](https://www.youtube.com/watch?v=dCsnTt0gIVs)
-- [Exam Day Tips](./docs/exam-day.md)
-- [Failed the RHCSA? Start Here](https://www.youtube.com/watch?v=0ZYJFrA90FU)
-- [Quick Reference](./docs/quick-reference.md)
-- [Resources](./docs/resources.md)
+**More:** [YouTube playlist](https://www.youtube.com/playlist?list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) | [RHEL 10 objectives](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam) | [RHEL 9.3 objectives](./docs/exam-objectives-v9.3.md) | [Quick reference](./docs/quick-reference.md) | [Resources](./docs/resources.md)
 
 ## Build the Whole Lab in One Command
 
@@ -80,6 +76,8 @@ The exam runs on RHEL, but Rocky Linux and AlmaLinux are rebuilds of RHEL, so th
 | [AlmaLinux](https://almalinux.org/get-almalinux/) | Free | No account needed |
 
 Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 10 exam.
+
+**Tested on:** RHEL 10.2 on Proxmox VE 9.2, using the [setup guide](./mock-exam/setup.md). AlmaLinux 10.3 on VirtualBox 7.2.6 and Vagrant 2.4.9 (Ubuntu 26.04), using the [Vagrant RHCSA lab](./vagrant/README.md).
 
 ## How to Use
 

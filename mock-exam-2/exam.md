@@ -1,5 +1,7 @@
 # RHCSA EX200 Mock Exam 2
 
+> Still being tested. Found a problem? [Open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues).
+
 **Time:** 3 hours. **Tasks:** 22.
 
 Do [Mock Exam 1](../mock-exam/exam.md) first. This one covers the objectives it doesn't: scripts, sudo, SSH keys, NFS mounts, journals, boot targets, XFS and VFAT.

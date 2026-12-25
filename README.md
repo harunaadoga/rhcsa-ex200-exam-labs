@@ -11,6 +11,7 @@ Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.
 
 | You want to | Go to |
 |---|---|
+| Try it now | [40 quick questions](./docs/quick-practice.md) on one VM, with answers |
 | Build the lab | [One command with Vagrant](./vagrant/README.md) or [set it up yourself](./mock-exam/setup.md) |
 | Learn each topic | [11 labs with videos](#exam-objectives) |
 | Test yourself | [Mock exams](#mock-exams), then [watch me solve the first one](https://www.youtube.com/watch?v=dCsnTt0gIVs) |

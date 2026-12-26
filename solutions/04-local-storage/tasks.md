@@ -79,6 +79,8 @@ df -h /mnt/devops_lv
 swapon --show
 ```
 
+**Done?** [Check your work](../../exam_objectives/04-local-storage/tasks.md#check-your-work) with a script that shows PASS or FAIL for each part.
+
 ---
 
 From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

@@ -550,3 +550,7 @@ journalctl -n 20 | grep "Exam report done"
 4. **Try again from scratch** whenever you like: restore your clean snapshot and run the prep scripts again ([setup guide](./setup.md), step 6, or the [Vagrant RHCSA lab](../vagrant/README.md)).
 5. **Next:** try [Mock Exam 2](../mock-exam-2/exam.md).
 6. **Passed everything?** Watch [what to do after the RHCSA](https://www.youtube.com/watch?v=eETayd2N5Pg).
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

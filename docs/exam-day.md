@@ -28,3 +28,7 @@ A few habits that save marks. None of these are exam questions.
 **Taking it at home?** Run Red Hat's compatibility test 2 to 3 days before, on the same computer and network. See the [remote exam page](https://www.redhat.com/en/services/certification/remote-exams).
 
 **Didn't pass?** Watch [what to do next](https://www.youtube.com/watch?v=0ZYJFrA90FU): how to read your score report, the common mistakes, and a plan for your retake.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

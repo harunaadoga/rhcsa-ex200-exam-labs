@@ -96,3 +96,7 @@ sudo chmod a-x /var/tmp/fstab
 # Verify
 ls -l /var/tmp/fstab        # owner root, no x anywhere, e.g. -rw-r--r--
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

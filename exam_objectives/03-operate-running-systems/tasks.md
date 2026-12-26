@@ -29,3 +29,7 @@ Users adam and maryam must exist (created in objective 02).
 
 ## Task 6: Secure File Transfer (node1)
 - 6.1 Create `node1-file.ext` and copy it securely to user hadoga's home directory on node2.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

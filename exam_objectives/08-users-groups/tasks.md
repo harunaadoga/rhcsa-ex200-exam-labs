@@ -18,3 +18,7 @@ Change adoga's password to `perfect`
 - Remove umar from sharegroup
 - Delete sharegroup
 - Delete user haruna with home directory
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

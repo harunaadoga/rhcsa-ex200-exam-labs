@@ -553,3 +553,7 @@ mount -a
 findmnt --verify                        # must show no errors
 reboot
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

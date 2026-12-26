@@ -149,4 +149,8 @@ If these labs helped you prepare or pass, **give the repo a ⭐** and share it w
 
 ## License
 
-Copyright (C) 2025-2026 Haruna Adoga. Licensed under [GPL-3.0](./LICENSE).
+Copyright (C) 2025-2027 Haruna Adoga. Licensed under [GPL-3.0](./LICENSE).
+
+If you copy or adapt any part of this repo, you must keep this credit, with the link (additional term under section 7(b) of the GPL):
+
+> Based on [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

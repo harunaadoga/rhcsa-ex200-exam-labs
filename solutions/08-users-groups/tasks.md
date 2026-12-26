@@ -69,3 +69,7 @@ getent group sharegroup     # no output
 id haruna                   # no such user
 ls /home                    # no haruna directory
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

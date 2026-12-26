@@ -17,3 +17,7 @@ All tasks on node1, as root.
 - 3.2 Set the hostname to `node5.rhcsa`.
 
 Do this task from the VM console, not over SSH. The new IP takes node1 off the lab network, so revert to your snapshot afterwards.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

@@ -147,3 +147,7 @@ What the prep scripts do, like the real exam:
 - `prep-node1.sh` ends by moving node1 off the lab network. If you ran it over SSH, the session freezes 10 seconds later. Press `Enter`, then type `~.` to close it. Fixing the network is task 1.
 
 Then open the [exam](./exam.md), start a 3 hour timer, and use the VM consoles.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

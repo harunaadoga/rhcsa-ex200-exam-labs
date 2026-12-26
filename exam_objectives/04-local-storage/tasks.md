@@ -13,3 +13,7 @@ Create a logical volume named `devops_lv` with 32 extents using /dev/vdb.
 From /dev/vdb, create an 800MB swap partition and configure it to mount persistently.
 
 All changes must survive reboot.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

@@ -179,3 +179,7 @@ As root, system-wide:
 **Finished?** Reboot both nodes, then grade yourself as root: run `bash /root/grade-node1.sh` on node1 and `bash /root/grade-node2.sh` on node2. Then compare with the [solutions](./solutions.md).
 
 These are original practice tasks based on the public exam objectives. They are not real exam questions.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

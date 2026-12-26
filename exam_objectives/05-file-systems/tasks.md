@@ -11,3 +11,7 @@ Needs the optional `repo` VM from the [setup guide](../../mock-exam/setup.md).
 - NFS source: `repo.rhcsa.home:/home/bobby`
 
 Test by logging in as bobby.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

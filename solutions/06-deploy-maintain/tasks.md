@@ -196,3 +196,7 @@ cat /var/log/disk-report.log                    # a new entry
 ---
 
 **Survives a reboot?** Only if `atd` and `chronyd` are enabled and the timer (not the service) is enabled. The GRUB change only applies after `grub2-mkconfig`, and you see it on the next boot.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

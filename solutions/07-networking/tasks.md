@@ -66,3 +66,7 @@ ip addr show
 hostname
 firewall-cmd --list-services
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

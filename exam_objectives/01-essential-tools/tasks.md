@@ -24,3 +24,7 @@
    - 4.2 Copy the contents of /etc/fstab to /var/tmp
    - 4.3 Set the file ownership to root
    - 4.4 Ensure no execute permissions for anyone
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

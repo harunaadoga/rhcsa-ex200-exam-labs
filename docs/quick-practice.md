@@ -786,3 +786,7 @@ curl http://localhost:8080              # a test page
 ---
 
 **Done with all 40?** Take [Mock Exam 1](../mock-exam/exam.md): 21 tasks in 3 hours, and it marks your work.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

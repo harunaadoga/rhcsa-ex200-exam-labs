@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2025-2027 Haruna Adoga, GPL-3.0. https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 # Mock exam 3: node2 prep. Run as root on node2, on a clean snapshot.
 # WARNING: wipes the empty 1GB disk, and leaves node2 unable to boot normally. That's task 18.
 # Reading this file gives away the answers to several tasks.

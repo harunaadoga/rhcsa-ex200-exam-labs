@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2025-2027 Haruna Adoga, GPL-3.0. https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 # Mock exam: repo server setup. Run as root on repo.rhcsa.home.
 # Needs: full DVD ISO (RHEL, Rocky or AlmaLinux) attached as CD/DVD, internet access (for container images).
 set -e

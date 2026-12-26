@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2025-2027 Haruna Adoga, GPL-3.0. https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 # Mock exam 2 grader for node1 (tasks 1-15). Run as root on node1. node2 must be running for task 14.
 
 PASS=0

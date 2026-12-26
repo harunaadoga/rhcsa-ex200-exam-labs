@@ -133,3 +133,7 @@ scp node1-file.ext hadoga@node2:/home/hadoga/
 # Verify
 ssh hadoga@node2 ls -l /home/hadoga/node1-file.ext
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

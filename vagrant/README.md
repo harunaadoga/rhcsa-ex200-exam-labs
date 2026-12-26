@@ -137,3 +137,7 @@ vagrant destroy -f               # delete them (your ISO is not touched)
 - **Windows: the VMs are very slow, or `vagrant up` times out while waiting for the machine to boot:** Hyper-V is on (WSL 2, Docker Desktop and Memory integrity use it), and VirtualBox runs much slower alongside it. Turn off Hyper-V, or use the [setup guide](../mock-exam/setup.md) with another hypervisor.
 - **The repo VM stops with `no DVD`:** you ran `vagrant up` without `ISO=`. Run `vagrant destroy -f repo`, then the `ISO=... vagrant up` command again.
 - **Anything else in the first build:** run `vagrant destroy -f`, then the `ISO=... vagrant up` command again. If it fails again, [open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues) with the last 30 lines of output.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

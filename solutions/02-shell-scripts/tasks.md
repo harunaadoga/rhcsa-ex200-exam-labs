@@ -88,3 +88,7 @@ chmod +x /root/passwords.sh
 # Verify
 su - adam        # then try: su - maryam, enter Password@1
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

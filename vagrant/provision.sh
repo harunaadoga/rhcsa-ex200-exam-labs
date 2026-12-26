@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2025-2027 Haruna Adoga, GPL-3.0. https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 # Runs once on each VM when Vagrant first creates it. Same result as steps 2 and 3 of setup.md.
 set -e
 IP=$1

@@ -76,3 +76,7 @@ If the install prints a note that a directory is not in the search path, ignore 
 # 3.3 As root
 flatpak remotes                                 # flathub-user is not listed
 ```
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

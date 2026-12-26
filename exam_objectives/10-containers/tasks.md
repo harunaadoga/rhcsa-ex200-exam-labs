@@ -10,3 +10,7 @@ Deploy `haruna_web` container:
 - Port mapping: 8000 → 80
 - Volume: /opt/user_files → /opt/userfiles
 - Run as systemd service that starts on boot
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

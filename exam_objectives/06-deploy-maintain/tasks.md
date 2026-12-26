@@ -30,3 +30,7 @@ This server doesn't exist in the lab, so chrony won't actually sync. Check that 
 - 5.3 Create a timer called `disk-report.timer` that runs the service every day at 02:30. If the server is off at 02:30, the run must happen when it next boots.
 - 5.4 Enable the timer so it survives a reboot, and check when it runs next.
 - 5.5 Change the timer to run every 15 minutes.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

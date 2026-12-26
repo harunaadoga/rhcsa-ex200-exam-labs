@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2025-2027 Haruna Adoga, GPL-3.0. https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 # Mock exam 2: node1 prep. Run as root on node1, on a clean snapshot.
 set -e
 

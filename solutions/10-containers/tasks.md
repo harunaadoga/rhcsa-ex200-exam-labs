@@ -77,3 +77,7 @@ curl http://localhost:8000
 ---
 
 **Survives a reboot?** The container only starts at boot if the user service is enabled and lingering is on for haruna: `loginctl enable-linger haruna`.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

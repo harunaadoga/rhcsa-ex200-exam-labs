@@ -193,3 +193,7 @@ flatpak uninstall --unused -y
 - Do the root password reset first if a node needs it.
 - Run `mount -a` after every fstab edit.
 - Reboot both nodes at the end and check everything again.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2025-2027 Haruna Adoga, GPL-3.0. https://github.com/harunaadoga/rhcsa-ex200-exam-labs
 # Mock exam: node2 prep. Run as root on node2 after setup-repo.sh.
 # WARNING: wipes the empty 1GB disk (/dev/sdc or /dev/vdc).
 set -e

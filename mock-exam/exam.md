@@ -146,3 +146,7 @@ Practising both? The grader marks the version of your VMs. To grade the other on
 ---
 
 **Finished?** Reboot both nodes, then grade yourself as root: run `bash /root/grade-node1.sh` on node1 and `bash /root/grade-node2.sh` on node2. The prep scripts saved them there. Then compare with the [solutions](./solutions.md).
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

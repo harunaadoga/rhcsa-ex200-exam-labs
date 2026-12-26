@@ -19,3 +19,7 @@ All tasks on node1, as root.
    - `jacob:2050:hpc_admin`
 
 - 3.2 Create a script `/root/passwords.sh` that sets the password of maryam, adam and jacob to `Password@1`.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

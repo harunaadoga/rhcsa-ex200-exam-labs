@@ -68,6 +68,8 @@ mount | grep netdir         # shows the NFS mount
 
 **Survives a reboot?** The resized volume does on its own. autofs keeps working after a reboot only if you enabled the service, not just started it: `systemctl enable --now autofs`.
 
+**Done?** [Check your work](../../exam_objectives/05-file-systems/tasks.md#check-your-work) with a script that shows PASS or FAIL for each part.
+
 ---
 
 From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

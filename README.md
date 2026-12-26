@@ -11,7 +11,7 @@ Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.
 
 | You want to | Go to |
 |---|---|
-| Know where to start | [Study order](./docs/study-order.md): what to do first, and when to move on |
+| Know where to start | [Recommended study order](./docs/study-order.md): what to do first, and when to move on |
 | Try it now | [40 quick questions](./docs/quick-practice.md) on one VM, with answers |
 | Build the lab | [One command with Vagrant](./vagrant/README.md) or [set it up yourself](./mock-exam/setup.md) |
 | Learn each topic | [11 labs with videos](#exam-objectives) |

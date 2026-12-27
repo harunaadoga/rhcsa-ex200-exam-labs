@@ -1,14 +1,28 @@
 # RHCSA Quick Practice: 40 Questions
 
-> Still being tested. Found a problem? [Open an issue](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/issues).
-
 Short questions, straight from the exam objectives. Try each one, then click **Answer**.
-
-**You need:** one VM with RHEL, Rocky Linux or AlmaLinux 9 or 10, an extra empty 2GB disk, and internet access. On RHEL, `dnf` also needs your free subscription, or do question 24 first. Run everything as root unless the question says otherwise. Take a snapshot first, so you can start again.
 
 **Not here:** NFS and autofs need a second server. Practise them in [lab 05](../exam_objectives/05-file-systems/tasks.md) and the [mock exams](../README.md#mock-exams).
 
 These are original questions based on the public objectives. They are not real exam questions.
+
+## Setup
+
+You need **one VM**. There's no script to run.
+
+1. **Already built the lab?** Use `node1`, it has everything you need.<br>
+   **Starting from nothing?** Create one VM with RHEL, Rocky Linux or AlmaLinux 9 or 10, with internet access. The [setup guide](../mock-exam/setup.md) shows how.
+2. **Add an empty 2GB disk** to the VM. Questions 12 to 17 use it. `node1` already has one.
+3. **Take a snapshot**, so you can start again.
+4. **Log in and become root:**
+
+```bash
+sudo -i
+```
+
+That's it. Start with question 1, and do everything as root unless the question says otherwise.
+
+> **On RHEL?** `dnf` needs your free subscription. Don't have one? Do question 24 first.
 
 
 ## Essential tools

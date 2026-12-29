@@ -2,6 +2,13 @@
 
 All tasks on node1, as root.
 
+## In Plain Words
+- An **IP address** is the server's address on the network. `/24` says how big that network is.
+- The **gateway** is the way out to other networks.
+- **DNS** turns names like `redhat.com` into IP addresses.
+- The **hostname** is the server's own name.
+- The **firewall** decides which services other computers can reach. `--permanent` keeps a rule after a reboot.
+
 ## Task 1: Network Service
 - 1.1 Make sure the network service starts at boot.
 

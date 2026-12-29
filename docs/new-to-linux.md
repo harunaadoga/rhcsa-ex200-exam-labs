@@ -1,0 +1,204 @@
+# New to Linux? Start Here
+
+Never used Linux before? Do this page first, then go to [lab 01](../exam_objectives/01-essential-tools/tasks.md). You need one VM, and there's no script to run.
+
+## 1. Get a Linux VM
+
+A virtual machine (VM) is a computer that runs inside your own computer. You can break it and nothing happens to your real one.
+
+Create **one VM** with RHEL, Rocky Linux or AlmaLinux 10. The [setup guide](../mock-exam/setup.md) shows how. Build `node1` only, you don't need the others yet. During the install, create a user for yourself and tick **the box that makes them an administrator**.
+
+Then log in as that user. You'll see something like this:
+
+```
+[haruna@node1 ~]$
+```
+
+That's the **prompt**. It shows your user, the server name and the folder you're in. `~` means your home directory. Type a command after the `$` and press Enter.
+
+## 2. The Commands You Need First
+
+▶ **Watch first:** [20 Linux commands for beginners](https://www.youtube.com/watch?v=0BvZ1FKAYoA)
+
+The video uses `nano` and `ifconfig`. In these labs, use `vi` to edit files and `ip a` to see your IP address.
+
+Linux calls folders **directories**. Names are case sensitive, so `Notes.txt` and `notes.txt` are two different files.
+
+| Command | What it does | Example |
+|---|---|---|
+| `pwd` | Shows where you are | `pwd` |
+| `ls` | Lists files. `-l` adds details, `-a` adds hidden files | `ls -la` |
+| `cd` | Moves to another directory. `..` is one level up | `cd /etc` |
+| `mkdir` | Makes a directory | `mkdir notes` |
+| `touch` | Makes an empty file | `touch file1` |
+| `cp` | Copies a file | `cp file1 file2` |
+| `mv` | Moves or renames a file | `mv file1 old1` |
+| `rm` | Deletes a file. There's no recycle bin | `rm file2` |
+| `cat` | Shows a whole file | `cat /etc/hostname` |
+| `less` | Reads a long file. Press `q` to quit | `less /etc/services` |
+| `vi` | Edits a file | `vi notes.txt` |
+| `man` | Opens the manual for a command. Press `q` to quit | `man ls` |
+| `sudo` | Runs one command as root | `sudo ls /root` |
+
+**Root** is the administrator of a Linux system and can change anything. Your own user can't, so you put `sudo` in front of a command when it needs root.
+
+**Two keys that save you time:** press `Tab` to finish a name for you, and the up arrow to bring back your last command.
+
+## 3. Edit a File with vi
+
+You'll use `vi` in almost every lab.
+
+1. Open the file: `vi notes.txt`
+2. Press `i`, then type your text
+3. Press `Esc` when you finish typing
+4. Type `:wq` and press Enter to save and quit
+
+Made a mess? Press `Esc`, type `:q!` and press Enter. It quits without saving.
+
+## 4. Try It Yourself
+
+Do these in order, as your own user. Try each one, then click **Answer**.
+
+**1.** Show which directory you're in, then list everything in it, with details and hidden files.
+
+<details><summary>Answer</summary>
+
+```bash
+pwd
+ls -la
+```
+</details>
+
+**2.** Make a directory called `practice` and move into it.
+
+<details><summary>Answer</summary>
+
+```bash
+mkdir practice
+cd practice
+
+# Verify
+pwd
+```
+</details>
+
+**3.** Make two empty files, `notes.txt` and `todo.txt`.
+
+<details><summary>Answer</summary>
+
+```bash
+touch notes.txt todo.txt
+
+# Verify
+ls -l
+```
+</details>
+
+**4.** Open `notes.txt` in `vi`, write three lines about why you're learning Linux, then save and quit.
+
+<details><summary>Answer</summary>
+
+```bash
+vi notes.txt
+```
+Press `i`, type your three lines, press `Esc`, then type `:wq` and press Enter.
+```bash
+# Verify
+cat notes.txt
+```
+</details>
+
+**5.** Copy `notes.txt` to `backup.txt`.
+
+<details><summary>Answer</summary>
+
+```bash
+cp notes.txt backup.txt
+
+# Verify
+cat backup.txt
+```
+</details>
+
+**6.** Make a directory called `old`. Move `todo.txt` into it, then rename it to `done.txt`.
+
+<details><summary>Answer</summary>
+
+```bash
+mkdir old
+mv todo.txt old/
+mv old/todo.txt old/done.txt
+
+# Verify
+ls old
+```
+</details>
+
+**7.** Read `/etc/services` one page at a time, find the word `https` in it, then quit.
+
+<details><summary>Answer</summary>
+
+```bash
+less /etc/services
+```
+Type `/https` and press Enter to search. Press `n` for the next match and `q` to quit.
+</details>
+
+**8.** List the files in `/root`. It fails. Read the error, then do it the right way.
+
+<details><summary>Answer</summary>
+
+```bash
+ls /root
+# ls: cannot open directory '/root': Permission denied
+
+sudo ls -a /root
+```
+`/root` belongs to root, so your user can't open it. `sudo` asks for **your** password. Nothing shows while you type it, and that's normal.
+</details>
+
+**9.** Use the manual to find the `ls` option that shows sizes in a readable way, like `4.0K`. Then use it on `/etc`.
+
+<details><summary>Answer</summary>
+
+```bash
+man ls
+```
+Type `/human` and press Enter. It's `-h`, and you use it with `-l`. Press `q` to quit.
+```bash
+ls -lh /etc
+```
+</details>
+
+**10.** Go back to your home directory and delete `practice` and everything in it.
+
+<details><summary>Answer</summary>
+
+```bash
+cd
+rm -r practice
+
+# Verify
+ls
+```
+`cd` on its own takes you home. `rm -r` deletes a directory and everything inside it, so always check the name before you press Enter.
+</details>
+
+## When Something Goes Wrong
+
+| You see | It usually means |
+|---|---|
+| `command not found` | A typing mistake, or it isn't installed |
+| `No such file or directory` | Wrong name or wrong place. Check with `pwd` and `ls` |
+| `Permission denied` | You need `sudo` |
+| The terminal is stuck | Press `Ctrl+C` to stop the command, or `q` if you're reading a file |
+
+## What Next
+
+Can you do the 10 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
+
+Stuck? Ask in [Discussions](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/discussions). No question is too basic.
+
+---
+
+From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

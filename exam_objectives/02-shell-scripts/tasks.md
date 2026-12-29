@@ -2,6 +2,13 @@
 
 All tasks on node1, as root.
 
+## In Plain Words
+- A **script** is a file with commands in it. Bash runs them from top to bottom.
+- `#!/bin/bash` on the first line tells the system to run it with Bash.
+- `chmod +x` makes the script executable, so you can run it.
+- `$1` is the first word you type after the script's name. In `./career.sh me`, `$1` is `me`.
+- `if` checks something and picks what to do next. Leave a space after `[` and before `]`.
+
 ## Task 1: Size-Based File Search
 - 1.1 Create a script `/root/sized_files.sh` that finds files in /usr larger than 30KB but smaller than 50KB.
 - 1.2 The script must save the results to `/root/sized_files.txt`.

@@ -1,5 +1,7 @@
 # RHCSA Study Order (Recommended)
 
+**New to Linux?** Do [this page](./new-to-linux.md) first.
+
 This is the order I recommend. Already know a topic? Do its lab to check, then move on.
 
 Go at your own pace. Some people need a few months, some need a year. It depends on your Linux experience and how much time you have.

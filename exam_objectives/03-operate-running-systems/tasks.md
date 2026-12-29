@@ -1,5 +1,13 @@
 # 03 - Operate Running Systems
 
+## In Plain Words
+- Lost the root password? You can stop the server while it boots and set a new one. You need the VM's console for this, not SSH.
+- A **tuning profile** is a ready-made group of settings for a type of server.
+- **SELinux** is an extra layer of security. Enforcing blocks what isn't allowed. Permissive only logs it.
+- The **journal** holds the system's logs. By default they can be lost when you reboot.
+- **Niceness** goes from -20 to 19. A higher number means the process lets others go first.
+- An **ACL** gives one user different access to a file, without changing its owner or group.
+
 ## Task 1: Reset Root Password (node2)
 - 1.1 Break into node2 and set the root password to `hoppy`.
 

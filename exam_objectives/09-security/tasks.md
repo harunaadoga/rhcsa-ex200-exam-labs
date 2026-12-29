@@ -1,5 +1,11 @@
 # 09 - Manage Security
 
+## In Plain Words
+- An **SSH key** comes in two parts. The private key stays with you. The public key goes on the server you log in to.
+- SELinux puts a label, called a **context**, on every file. A web server can only read files with the right one.
+- SELinux labels **ports** too. A web server can't use a port that isn't labelled for the web.
+- So a web server on a new port needs three things: the port in its own config, the SELinux port label, and the firewall.
+
 ## Task 1: Key-based Authentication (node1 to node2)
 - 1.1 On node2, allow SSH login as root.
 - 1.2 On node1, generate an SSH key for root.

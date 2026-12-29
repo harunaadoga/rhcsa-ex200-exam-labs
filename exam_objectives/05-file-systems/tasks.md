@@ -1,5 +1,12 @@
 # 05 - Create & Configure File Systems
 
+## In Plain Words
+- A logical volume and its filesystem are two separate things. When you resize one, you must resize the other.
+- Making a volume smaller can destroy data. ext4 can be made smaller, XFS can't.
+- **NFS** shares a directory from one server to others over the network.
+- **autofs** mounts a share only when someone opens it, and unmounts it when nobody is using it.
+- Here, bobby's home directory is on the repo server. autofs brings it to node1 when he logs in.
+
 ## Task 1: Resize Logical Volume
 Resize the existing `devops_lv` logical volume to 250MB (acceptable range 225–270MB) and resize the filesystem accordingly.
 

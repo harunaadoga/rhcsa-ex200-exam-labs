@@ -1,5 +1,11 @@
 # 11 - Manage Software - Flatpak (RHEL 10)
 
+## In Plain Words
+- **Flatpak** is another way to install apps. Each app comes with what it needs and runs in its own sandbox.
+- A **remote** is where the apps come from. Flathub is the biggest one.
+- A **runtime** is a set of shared files that apps need. It gets installed with the first app that uses it.
+- **System-wide** means every user gets the app. With `--user`, only you get it.
+
 ## Task 1: Configure Repositories
 - 1.1 Install Flatpak
 - 1.2 Add Flathub repository

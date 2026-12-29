@@ -2,6 +2,13 @@
 
 All tasks on node1, as root.
 
+## In Plain Words
+- **cron** runs a job again and again on a schedule. **at** runs it once.
+- A **repository (repo)** is where `dnf` gets its packages. The files in `/etc/yum.repos.d/` tell it where to look.
+- **chrony** keeps the server's clock right by asking a time server.
+- **GRUB** is the first menu you see at boot. It starts Linux.
+- A **systemd timer** also runs jobs on a schedule. The timer says when, and a service with the same name says what.
+
 ## Task 1: Cron & at
 - 1.1 Create a cron job for user `hadoga` that runs `logger "RHCSA Playlist Now Available"` every 2 minutes.
 - 1.2 Use `at` to write `This task was easy!` to `/at-files/at.txt` in 2 minutes.

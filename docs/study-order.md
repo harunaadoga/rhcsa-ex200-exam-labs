@@ -2,6 +2,8 @@
 
 **New to Linux?** Do [this page](./new-to-linux.md) first.
 
+▶ **Watch:** [How I passed the RHCSA](https://www.youtube.com/watch?v=Wd2gson1Jus)
+
 This is the order I recommend. Already know a topic? Do its lab to check, then move on.
 
 Go at your own pace. Some people need a few months, some need a year. It depends on your Linux experience and how much time you have.

@@ -14,6 +14,23 @@ A few habits that save marks. None of these are exam questions.
 10. **Reboot after the storage and boot tasks**, while you still have time to fix a problem.
 11. **Keep the last 20 minutes** to reboot every system and check your work again.
 
+## 10 Mistakes to Avoid
+
+| Mistake | Do this instead |
+|---|---|
+| Can't reset the root password | Practise it until you can do it without notes |
+| Spending too long on one task | Skip it and come back later |
+| Not studying from the exam objectives | Go through the official list, line by line |
+| Not rebooting to test your work | Reboot, then check every task again |
+| Ignoring man pages | Open the page, then type `/keyword` to search it |
+| Only reading and watching | Do every task yourself on a VM |
+| Forgetting `podman login` (RHEL 9 only) | If an image needs a login, log in before you pull it |
+| Forgetting SELinux and the firewall | Check both when a service works locally but not from outside |
+| Not enabling services at boot | Use `systemctl enable --now` |
+| Not knowing the exam environment | Read Red Hat's exam pages before the day |
+
+▶ Watch me explain each one: [10 RHCSA mistakes to avoid](https://www.youtube.com/watch?v=j7F3kwfEZLc)
+
 ## After the Last Reboot
 
 | Check | Command |

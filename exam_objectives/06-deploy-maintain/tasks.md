@@ -11,7 +11,7 @@ All tasks on node1, as root.
 
 ## Task 1: Cron & at
 - 1.1 Create a cron job for user `hadoga` that runs `logger "RHCSA Playlist Now Available"` every 2 minutes.
-- 1.2 Use `at` to write `This task was easy!` to `/at-files/at.txt` in 2 minutes.
+- 1.2 Use `at` to write `This job ran from at` to `/at-files/at.txt` in 2 minutes.
 
 ## Task 2: Repositories
 - 2.1 Configure these repos:

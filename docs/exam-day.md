@@ -42,7 +42,7 @@ A few habits that save marks. None of these are exam questions.
 | Firewall | `firewall-cmd --list-all` |
 | SELinux | `getenforce` |
 
-**Taking it at home?** Red Hat gives you a live USB to boot from, with a compatibility test on it.
+**Taking it at home?** You boot your computer from a live USB, which you make with Red Hat's download. It has a compatibility test on it.
 
 - **Before you book:** run the test. Don't book until your computer passes.
 - **A few days before the exam:** run it again, on the same computer and network, at the same time of day as your exam.

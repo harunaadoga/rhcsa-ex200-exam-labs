@@ -6,23 +6,49 @@ Never used Linux before? Do this page first, then go to [lab 01](../exam_objecti
 
 A virtual machine (VM) is a computer that runs inside your own computer. You can break it and nothing happens to your real one.
 
-Create **one VM** with RHEL, Rocky Linux or AlmaLinux 10. The [setup guide](../mock-exam/setup.md) shows how. Build `node1` only, you don't need the others yet. During the install, create a user for yourself and tick **the box that makes them an administrator**.
+Linux comes in many versions, called **distributions** or distros. They mostly work the same way, and everything on this page works on both families below:
+
+| Family | Distros | Installs software with |
+|---|---|---|
+| Debian | Debian, Ubuntu, Linux Mint | `apt` |
+| Red Hat | RHEL, Rocky Linux, AlmaLinux, Fedora | `dnf` |
+
+Create **one VM** with the one you like. **Planning to do the RHCSA?** Use RHEL, Rocky Linux or AlmaLinux 10, because the labs need it. The [setup guide](../mock-exam/setup.md) shows how. Build `node1` only, you don't need the others yet.
+
+During the install, create a user for yourself who can use `sudo`:
+
+- **RHEL, Rocky Linux and AlmaLinux:** tick the box that makes them an administrator
+- **Ubuntu and Mint:** the first user can already use it
+- **Debian:** leave the root password empty when it asks
 
 Then log in as that user. You'll see something like this:
 
 ```
-[haruna@node1 ~]$
+[haruna@node1 ~]$        # RHEL, Rocky Linux, AlmaLinux
+haruna@node1:~$          # Debian, Ubuntu, Mint
 ```
 
 That's the **prompt**. It shows your user, the server name and the folder you're in. `~` means your home directory. Type a command after the `$` and press Enter.
 
-## 2. The Commands You Need First
+## 2. Where Things Live
+
+Linux calls folders **directories**. There's no `C:` drive. Everything starts at `/`, and other disks are attached to a directory. That's called **mounting**.
+
+| Directory | What's in it |
+|---|---|
+| `/home` | Each user's own files |
+| `/root` | The root user's home |
+| `/etc` | Settings for the system |
+| `/var/log` | Logs |
+| `/tmp` | Temporary files |
+
+## 3. The Commands You Need First
 
 [![Watch first](https://img.shields.io/badge/Watch%20first-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=0BvZ1FKAYoA) [20 Linux commands for beginners](https://www.youtube.com/watch?v=0BvZ1FKAYoA)
 
 The video uses `nano` and `ifconfig`. In these labs, use `vi` to edit files and `ip a` to see your IP address.
 
-Linux calls folders **directories**. Names are case sensitive, so `Notes.txt` and `notes.txt` are two different files.
+Names are case sensitive, so `Notes.txt` and `notes.txt` are two different files.
 
 | Command | What it does | Example |
 |---|---|---|
@@ -44,7 +70,7 @@ Linux calls folders **directories**. Names are case sensitive, so `Notes.txt` an
 
 **Two keys that save you time:** press `Tab` to finish a name for you, and the up arrow to bring back your last command.
 
-## 3. Edit a File with vi
+## 4. Edit a File with vi
 
 You'll use `vi` in almost every lab.
 
@@ -55,7 +81,26 @@ You'll use `vi` in almost every lab.
 
 Made a mess? Press `Esc`, type `:q!` and press Enter. It quits without saving.
 
-## 4. Try It Yourself
+## 5. Install Software
+
+You don't download an installer from a website. You ask for the software by name, and it comes from a **repository**. These install and remove `tree`, which shows directories as a tree.
+
+**Debian, Ubuntu and Mint:**
+```bash
+sudo apt update                 # get the latest list of software
+sudo apt install tree
+sudo apt remove tree
+```
+
+**RHEL, Rocky Linux and AlmaLinux:**
+```bash
+sudo dnf install tree
+sudo dnf remove tree
+```
+
+On RHEL, register the system first, or `dnf` has nowhere to get software from.
+
+## 6. Try It Yourself
 
 Do these in order, as your own user. Try each one, then click **Answer**.
 
@@ -191,6 +236,7 @@ ls
 | `command not found` | A typing mistake, or it isn't installed |
 | `No such file or directory` | Wrong name or wrong place. Check with `pwd` and `ls` |
 | `Permission denied` | You need `sudo` |
+| You typed `cat` with no file name and nothing happens | It's waiting for you to type. Press `Ctrl+C` |
 | The terminal is stuck | Press `Ctrl+C` to stop the command, or `q` if you're reading a file |
 
 ## What Next

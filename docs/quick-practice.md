@@ -4,7 +4,7 @@ Short questions, straight from the exam objectives. Try each one, then click **A
 
 **Not here:** NFS and autofs need a second server. Practise them in [lab 05](../exam_objectives/05-file-systems/tasks.md) and the [mock exams](../README.md#mock-exams).
 
-These are original questions based on the public objectives. They are not real exam questions.
+These are practice questions based on the public objectives. They are not real exam questions.
 
 ## Setup
 

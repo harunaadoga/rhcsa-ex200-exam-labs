@@ -2,7 +2,7 @@
 
 **New to Linux?** Do [this page](./new-to-linux.md) first.
 
-▶ **Watch:** [How I passed the RHCSA](https://www.youtube.com/watch?v=Wd2gson1Jus)
+[![Watch](https://img.shields.io/badge/Watch-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=Wd2gson1Jus) [How I passed the RHCSA](https://www.youtube.com/watch?v=Wd2gson1Jus)
 
 This is the order I recommend. Already know a topic? Do its lab to check, then move on.
 

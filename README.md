@@ -137,7 +137,7 @@ To get notified of new versions, click **Watch** > **Custom** > **Releases** at 
 
 This is an independent, community project. It is not affiliated with, endorsed by, or sponsored by Red Hat, Inc.
 
-All tasks are original practice material based on the publicly available [EX200 exam objectives](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam). This repository does not contain real exam questions or any content covered by the Red Hat exam NDA.
+The tasks are practice material based on the publicly available [EX200 exam objectives](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam). This repository does not contain real exam questions or any content covered by the Red Hat exam NDA.
 
 Red Hat, Red Hat Enterprise Linux, RHEL and RHCSA are trademarks of Red Hat, Inc. in the U.S. and other countries.
 

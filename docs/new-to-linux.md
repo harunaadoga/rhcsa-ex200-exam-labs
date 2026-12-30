@@ -18,7 +18,7 @@ That's the **prompt**. It shows your user, the server name and the folder you're
 
 ## 2. The Commands You Need First
 
-▶ **Watch first:** [20 Linux commands for beginners](https://www.youtube.com/watch?v=0BvZ1FKAYoA)
+[![Watch first](https://img.shields.io/badge/Watch%20first-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=0BvZ1FKAYoA) [20 Linux commands for beginners](https://www.youtube.com/watch?v=0BvZ1FKAYoA)
 
 The video uses `nano` and `ifconfig`. In these labs, use `vi` to edit files and `ip a` to see your IP address.
 

@@ -2,7 +2,7 @@
 
 Try the [exam](./exam.md) first. Run everything as root unless stated otherwise.
 
-▶ [Watch me solve the full exam on RHEL 10](https://www.youtube.com/watch?v=dCsnTt0gIVs)
+[![Watch](https://img.shields.io/badge/Watch-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=dCsnTt0gIVs) [Watch me solve the full exam on RHEL 10](https://www.youtube.com/watch?v=dCsnTt0gIVs)
 
 ---
 

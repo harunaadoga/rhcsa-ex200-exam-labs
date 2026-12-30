@@ -29,7 +29,7 @@ A few habits that save marks. None of these are exam questions.
 | Not enabling services at boot | Use `systemctl enable --now` |
 | Not knowing the exam environment | Read Red Hat's exam pages before the day |
 
-▶ Watch me explain each one: [10 RHCSA mistakes to avoid](https://www.youtube.com/watch?v=j7F3kwfEZLc)
+[![Watch](https://img.shields.io/badge/Watch-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=j7F3kwfEZLc) I explain each one here: [10 RHCSA mistakes to avoid](https://www.youtube.com/watch?v=j7F3kwfEZLc)
 
 ## After the Last Reboot
 

@@ -96,17 +96,17 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 
 | # | Objective | Tasks | Solutions | Video |
 |---|-----------|-------|-----------|-------|
-| 01 | Understand and Use Essential Tools | [Tasks](./exam_objectives/01-essential-tools/tasks.md) | [Solutions](./solutions/01-essential-tools/tasks.md) | [▶ Part 1](https://www.youtube.com/watch?v=Nf5Q1kMw6cM&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 02 | Create Simple Shell Scripts | [Tasks](./exam_objectives/02-shell-scripts/tasks.md) | [Solutions](./solutions/02-shell-scripts/tasks.md) | [▶ Part 2](https://www.youtube.com/watch?v=EzkUlseWso4&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 03 | Operate Running Systems | [Tasks](./exam_objectives/03-operate-running-systems/tasks.md) | [Solutions](./solutions/03-operate-running-systems/tasks.md) | [▶ Part 3](https://www.youtube.com/watch?v=aeDBzawCJiI&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 04 | Configure Local Storage | [Tasks](./exam_objectives/04-local-storage/tasks.md) | [Solutions](./solutions/04-local-storage/tasks.md) | [▶ Part 4](https://www.youtube.com/watch?v=5jbNvO2RR1U&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 05 | Create and Configure File Systems | [Tasks](./exam_objectives/05-file-systems/tasks.md) | [Solutions](./solutions/05-file-systems/tasks.md) | [▶ Part 5](https://www.youtube.com/watch?v=SCwQ7XLsyVo&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 06 | Deploy, Configure, and Maintain Systems | [Tasks](./exam_objectives/06-deploy-maintain/tasks.md) | [Solutions](./solutions/06-deploy-maintain/tasks.md) | [▶ Part 6](https://www.youtube.com/watch?v=Lb70UqXPmJs&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 07 | Manage Basic Networking | [Tasks](./exam_objectives/07-networking/tasks.md) | [Solutions](./solutions/07-networking/tasks.md) | [▶ Part 7](https://www.youtube.com/watch?v=49mL0AZnpxM&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 08 | Manage Users and Groups | [Tasks](./exam_objectives/08-users-groups/tasks.md) | [Solutions](./solutions/08-users-groups/tasks.md) | [▶ Part 8](https://www.youtube.com/watch?v=VzyppUlTXFs&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 09 | Manage Security | [Tasks](./exam_objectives/09-security/tasks.md) | [Solutions](./solutions/09-security/tasks.md) | [▶ Part 9](https://www.youtube.com/watch?v=Ks82UfTHEw8&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 10 | Manage Containers (RHEL 9) | [Tasks](./exam_objectives/10-containers/tasks.md) | [Solutions](./solutions/10-containers/tasks.md) | [▶ Part 10](https://www.youtube.com/watch?v=iY5pFQPzZQg&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
-| 11 | Manage Software: Flatpak (RHEL 10) | [Tasks](./exam_objectives/11-flatpak/tasks.md) | [Solutions](./solutions/11-flatpak/tasks.md) | [▶ Part 11](https://www.youtube.com/watch?v=uQLkdbPYxcY&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 01 | Understand and Use Essential Tools | [Tasks](./exam_objectives/01-essential-tools/tasks.md) | [Solutions](./solutions/01-essential-tools/tasks.md) | [![Part 1](https://img.shields.io/badge/Part%201-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=Nf5Q1kMw6cM&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 02 | Create Simple Shell Scripts | [Tasks](./exam_objectives/02-shell-scripts/tasks.md) | [Solutions](./solutions/02-shell-scripts/tasks.md) | [![Part 2](https://img.shields.io/badge/Part%202-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=EzkUlseWso4&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 03 | Operate Running Systems | [Tasks](./exam_objectives/03-operate-running-systems/tasks.md) | [Solutions](./solutions/03-operate-running-systems/tasks.md) | [![Part 3](https://img.shields.io/badge/Part%203-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=aeDBzawCJiI&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 04 | Configure Local Storage | [Tasks](./exam_objectives/04-local-storage/tasks.md) | [Solutions](./solutions/04-local-storage/tasks.md) | [![Part 4](https://img.shields.io/badge/Part%204-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=5jbNvO2RR1U&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 05 | Create and Configure File Systems | [Tasks](./exam_objectives/05-file-systems/tasks.md) | [Solutions](./solutions/05-file-systems/tasks.md) | [![Part 5](https://img.shields.io/badge/Part%205-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=SCwQ7XLsyVo&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 06 | Deploy, Configure, and Maintain Systems | [Tasks](./exam_objectives/06-deploy-maintain/tasks.md) | [Solutions](./solutions/06-deploy-maintain/tasks.md) | [![Part 6](https://img.shields.io/badge/Part%206-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=Lb70UqXPmJs&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 07 | Manage Basic Networking | [Tasks](./exam_objectives/07-networking/tasks.md) | [Solutions](./solutions/07-networking/tasks.md) | [![Part 7](https://img.shields.io/badge/Part%207-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=49mL0AZnpxM&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 08 | Manage Users and Groups | [Tasks](./exam_objectives/08-users-groups/tasks.md) | [Solutions](./solutions/08-users-groups/tasks.md) | [![Part 8](https://img.shields.io/badge/Part%208-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=VzyppUlTXFs&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 09 | Manage Security | [Tasks](./exam_objectives/09-security/tasks.md) | [Solutions](./solutions/09-security/tasks.md) | [![Part 9](https://img.shields.io/badge/Part%209-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=Ks82UfTHEw8&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 10 | Manage Containers (RHEL 9) | [Tasks](./exam_objectives/10-containers/tasks.md) | [Solutions](./solutions/10-containers/tasks.md) | [![Part 10](https://img.shields.io/badge/Part%2010-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=iY5pFQPzZQg&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
+| 11 | Manage Software: Flatpak (RHEL 10) | [Tasks](./exam_objectives/11-flatpak/tasks.md) | [Solutions](./solutions/11-flatpak/tasks.md) | [![Part 11](https://img.shields.io/badge/Part%2011-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=uQLkdbPYxcY&list=PLiI_-JOspy6FuSPXSipE0xE4oC2XXYyuI) |
 
 ---
 
@@ -116,7 +116,7 @@ Each one is 3 hours across 2 servers, and marks your work at the end. Take them 
 
 | # | What it's like | Exam | Solutions | Video |
 |---|---|---|---|---|
-| 1 | 21 tasks. Start here | [Exam](./mock-exam/exam.md) | [Solutions](./mock-exam/solutions.md) | [▶ Watch](https://www.youtube.com/watch?v=dCsnTt0gIVs) |
+| 1 | 21 tasks. Start here | [Exam](./mock-exam/exam.md) | [Solutions](./mock-exam/solutions.md) | [![Watch](https://img.shields.io/badge/Watch-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=dCsnTt0gIVs) |
 | 2 | 22 tasks, and different skills: scripts, sudo, SSH keys, NFS, swap on LVM | [Exam](./mock-exam-2/exam.md) | [Solutions](./mock-exam-2/solutions.md) | Coming soon |
 | 3 | 22 tasks. The hardest: find what's broken and fix it. **Still being tested** | [Exam](./mock-exam-3/exam.md) | [Solutions](./mock-exam-3/solutions.md) | Coming soon |
 

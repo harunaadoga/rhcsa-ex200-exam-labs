@@ -38,6 +38,7 @@ You'll see a few more on your own system. These are the ones to know first.
 ## Reading a Path
 
 - `/etc/hostname` starts with `/`, so it means the same file wherever you are. That's an **absolute path**.
+- The first `/` is the root directory. Every `/` after it only separates the names.
 - `notes.txt` starts from the directory you're in. That's a **relative path**.
 - `.` is this directory, `..` is one level up, and `~` is your home.
 

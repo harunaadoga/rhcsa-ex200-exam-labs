@@ -120,22 +120,26 @@ Made a mess? Press `Esc`, type `:q!` and press Enter. It quits without saving.
 
 ## 7. Install Software
 
-You don't download an installer from a website. You ask for the software by name, and it comes from a **repository**. These install and remove `tree`, which shows directories as a tree.
+On Windows, you download an installer from a website. On Linux, you ask for the software by name. It comes from a **repository**, a trusted place your distro gets its software from. The program that does this is the **package manager**.
 
-**Debian, Ubuntu and Mint:**
-```bash
-sudo apt update                 # get the latest list of software
-sudo apt install tree
-sudo apt remove tree
-```
+`tree` shows directories as a tree. Here it is on both families:
 
-**RHEL, Rocky Linux and AlmaLinux:**
-```bash
-sudo dnf install tree
-sudo dnf remove tree
-```
+| What you want to do | Debian, Ubuntu, Mint | RHEL, Rocky, AlmaLinux, Fedora |
+|---|---|---|
+| Search for software | `apt search tree` | `dnf search tree` |
+| See what it is | `apt show tree` | `dnf info tree` |
+| Install it | `sudo apt install tree` | `sudo dnf install tree` |
+| Find the command | `type tree` | `type tree` |
+| List every file it installed | `dpkg -L tree` | `rpm -ql tree` |
+| Remove it | `sudo apt remove tree` | `sudo dnf remove tree` |
 
-On RHEL, register the system first, or `dnf` has nowhere to get software from.
+On Debian, Ubuntu and Mint, run `sudo apt update` first. On RHEL, register the system first, or `dnf` has nowhere to get software from.
+
+**`update` doesn't mean the same thing on both.** `apt update` only gets the latest list of software, and `apt upgrade` installs the updates. `dnf update` installs the updates.
+
+**Where did it go?** An app doesn't get its own folder. The command goes in `/usr/bin`, settings go in `/etc`, and the manual goes in `/usr/share/man`. The package manager remembers every file, so it can remove them for you.
+
+**Can't find it?** Try **Flatpak** next, which works on most distros. Download from a website only if you trust it.
 
 ## 8. Try It Yourself
 
@@ -265,7 +269,32 @@ ls -lh /var/log
 ```
 </details>
 
-**11.** Go back to your home directory and delete `practice` and everything in it.
+**11.** Install `tree` and use it on `/etc`. Find where it was installed, list its files, then remove it.
+
+<details><summary>Answer</summary>
+
+**Debian, Ubuntu and Mint:**
+```bash
+sudo apt update
+sudo apt install tree
+tree /etc
+type tree              # /usr/bin/tree
+dpkg -L tree
+sudo apt remove tree
+```
+
+**RHEL, Rocky Linux, AlmaLinux and Fedora:**
+```bash
+sudo dnf install tree
+tree /etc
+type tree              # /usr/bin/tree
+rpm -ql tree
+sudo dnf remove tree
+```
+`tree` can't open a few directories in `/etc` as your own user. That's normal.
+</details>
+
+**12.** Go back to your home directory and delete `practice` and everything in it.
 
 <details><summary>Answer</summary>
 
@@ -287,11 +316,13 @@ ls
 | `No such file or directory` | Wrong name or wrong place. Check with `pwd` and `ls` |
 | `Permission denied` | You need `sudo` |
 | You typed `cat` with no file name and nothing happens | It's waiting for you to type. Press `Ctrl+C` |
+| `^X` at the bottom of the screen | You're in `nano`. `^` means `Ctrl`, so press `Ctrl+X` to leave |
+| You're stuck in `vi` | Press `Esc`, type `:q!` and press Enter |
 | The terminal is stuck | Press `Ctrl+C` to stop the command, or `q` if you're reading a file |
 
 ## What Next
 
-Can you do the 11 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
+Can you do the 12 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
 
 Stuck? Ask in [Discussions](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/discussions). No question is too basic.
 

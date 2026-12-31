@@ -30,7 +30,21 @@ haruna@node1:~$          # Debian, Ubuntu, Mint
 
 That's the **prompt**. It shows your user, the server name and the folder you're in. `~` means your home directory. Type a command after the `$` and press Enter.
 
-## 2. Where Things Live
+## 2. Words You'll See
+
+You don't need to memorise these. Knowing the right word helps you search for help.
+
+| Word | What it means |
+|---|---|
+| **Kernel** | The core of Linux. It talks to the hardware and runs your programs |
+| **Distribution (distro)** | The kernel plus the software around it, like RHEL or Ubuntu |
+| **Terminal** | The window you type commands in |
+| **Shell** | The program that reads what you type and runs it. On these distros it's **bash** |
+| **Package** | Software, ready to install |
+| **Desktop environment** | The windows, icons and menus, like GNOME. Servers often don't have one |
+| **Server** | A computer that does a job for other computers, like hosting a website |
+
+## 3. Where Things Live
 
 Linux calls folders **directories**. There's no `C:` drive. Everything starts at `/`, and other disks are attached to a directory. That's called **mounting**.
 
@@ -44,7 +58,28 @@ Linux calls folders **directories**. There's no `C:` drive. Everything starts at
 
 Want to see the whole tree, and how it compares to Windows? Read [The Linux File System](./linux-file-system.md).
 
-## 3. The Commands You Need First
+## 4. How to Read a Command
+
+Most commands are programs installed on your system. You type the name, then tell it what to do:
+
+```
+ls     -l        /etc
+│      │         │
+│      │         └── what to work on
+│      └── an option, it changes how the command works
+└── the command
+```
+
+So `ls -l /etc` means "list what's in `/etc`, with details".
+
+- **Spaces matter.** `ls-l` gives you `command not found`.
+- **You can join short options.** `ls -l -a` is the same as `ls -la`.
+- **Some options are whole words**, with two dashes: `ls --all` is the same as `ls -a`.
+- **Not sure what an option does?** Try `ls --help` or `man ls`.
+
+**Copied a command from the internet or AI?** Read each part before you run it, above all if it starts with `sudo`. It may be for a different distro.
+
+## 5. The Commands You Need First
 
 [![Watch first](https://img.shields.io/badge/Watch%20first-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=0BvZ1FKAYoA) [20 Linux commands for beginners](https://www.youtube.com/watch?v=0BvZ1FKAYoA)
 
@@ -52,27 +87,27 @@ The video uses `nano` and `ifconfig`. In these labs, use `vi` to edit files and 
 
 Names are case sensitive, so `Notes.txt` and `notes.txt` are two different files.
 
-| Command | What it does | Example |
-|---|---|---|
-| `pwd` | Shows where you are | `pwd` |
-| `ls` | Lists files. `-l` adds details, `-a` adds hidden files | `ls -la` |
-| `cd` | Moves to another directory. `..` is one level up | `cd /etc` |
-| `mkdir` | Makes a directory | `mkdir notes` |
-| `touch` | Makes an empty file | `touch file1` |
-| `cp` | Copies a file | `cp file1 file2` |
-| `mv` | Moves or renames a file | `mv file1 old1` |
-| `rm` | Deletes a file. There's no recycle bin | `rm file2` |
-| `cat` | Shows a whole file | `cat /etc/hostname` |
-| `less` | Reads a long file. Press `q` to quit | `less /etc/services` |
-| `vi` | Edits a file | `vi notes.txt` |
-| `man` | Opens the manual for a command. Press `q` to quit | `man ls` |
-| `sudo` | Runs one command as root | `sudo ls /root` |
+| Command | Short for | What it does | Example |
+|---|---|---|---|
+| `pwd` | print working directory | Shows where you are | `pwd` |
+| `ls` | list | Lists files. `-l` adds details, `-a` adds hidden files | `ls -la` |
+| `cd` | change directory | Moves to another directory. `..` is one level up | `cd /etc` |
+| `mkdir` | make directory | Makes a directory | `mkdir notes` |
+| `touch` | | Makes an empty file | `touch file1` |
+| `cp` | copy | Copies a file | `cp file1 file2` |
+| `mv` | move | Moves or renames a file | `mv file1 old1` |
+| `rm` | remove | Deletes a file. There's no recycle bin | `rm file2` |
+| `cat` | concatenate, which means join together | Shows a whole file | `cat /etc/hostname` |
+| `less` | | Reads a long file. Press `q` to quit | `less /etc/services` |
+| `vi` | | Edits a file | `vi notes.txt` |
+| `man` | manual | Opens the manual for a command. Press `q` to quit | `man ls` |
+| `sudo` | | Runs one command as root | `sudo ls /root` |
 
 **Root** is the administrator of a Linux system and can change anything. Your own user can't, so you put `sudo` in front of a command when it needs root.
 
 **Two keys that save you time:** press `Tab` to finish a name for you, and the up arrow to bring back your last command.
 
-## 4. Edit a File with vi
+## 6. Edit a File with vi
 
 You'll use `vi` in almost every lab.
 
@@ -83,7 +118,7 @@ You'll use `vi` in almost every lab.
 
 Made a mess? Press `Esc`, type `:q!` and press Enter. It quits without saving.
 
-## 5. Install Software
+## 7. Install Software
 
 You don't download an installer from a website. You ask for the software by name, and it comes from a **repository**. These install and remove `tree`, which shows directories as a tree.
 
@@ -102,7 +137,7 @@ sudo dnf remove tree
 
 On RHEL, register the system first, or `dnf` has nowhere to get software from.
 
-## 6. Try It Yourself
+## 8. Try It Yourself
 
 Do these in order, as your own user. Try each one, then click **Answer**.
 
@@ -217,7 +252,20 @@ ls -lh /etc
 ```
 </details>
 
-**10.** Go back to your home directory and delete `practice` and everything in it.
+**10.** What does each part of `ls -lh /var/log` do? Say it out loud first, then run it.
+
+<details><summary>Answer</summary>
+
+- `ls` lists files
+- `-l` adds details, and `-h` makes the sizes easy to read
+- `/var/log` is the directory to list
+
+```bash
+ls -lh /var/log
+```
+</details>
+
+**11.** Go back to your home directory and delete `practice` and everything in it.
 
 <details><summary>Answer</summary>
 
@@ -243,7 +291,7 @@ ls
 
 ## What Next
 
-Can you do the 10 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
+Can you do the 11 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
 
 Stuck? Ask in [Discussions](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/discussions). No question is too basic.
 

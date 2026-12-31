@@ -84,11 +84,12 @@ Use the same major version as your exam: 9 for the RHEL 9 exam, 10 for the RHEL 
 
 ## How to Use
 
-1. Build the lab: `node1` and `node2` running RHEL, Rocky Linux or AlmaLinux. A third `repo` VM is optional for the labs and needed for the mock exam. See the [setup guide](./mock-exam/setup.md). On VirtualBox, the [Vagrant RHCSA lab](./vagrant/README.md) builds all three with one command.
-2. Work through each objective in order
-3. Try every task **before** opening the solution
-4. Watch the matching video if you get stuck
-5. Finish with the mock exams
+1. **New to Linux, or need to go over the basics?** Start with [New to Linux](./docs/new-to-linux.md), then come back here.
+2. Build the lab: `node1` and `node2` running RHEL, Rocky Linux or AlmaLinux. A third `repo` VM is optional for the labs and needed for the mock exam. See the [setup guide](./mock-exam/setup.md). On VirtualBox, the [Vagrant RHCSA lab](./vagrant/README.md) builds all three with one command.
+3. Work through each objective in order
+4. Try every task **before** opening the solution
+5. Watch the matching video if you get stuck
+6. Finish with the mock exams
 
 ---
 

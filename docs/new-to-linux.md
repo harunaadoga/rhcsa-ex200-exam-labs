@@ -118,7 +118,37 @@ You'll use `vi` in almost every lab.
 
 Made a mess? Press `Esc`, type `:q!` and press Enter. It quits without saving.
 
-## 7. Install Software
+## 7. Search and Combine
+
+**Look inside files and find things:**
+
+| Command | What it does | Example |
+|---|---|---|
+| `head` | Shows the first 10 lines. `-3` shows 3 | `head -3 /etc/passwd` |
+| `tail` | Shows the last 10 lines | `tail /etc/passwd` |
+| `grep` | Shows only the lines with a word in them | `grep root /etc/passwd` |
+| `find` | Finds files by name | `find /etc -name hostname` |
+| `wc -l` | Counts lines | `wc -l /etc/passwd` |
+
+`grep` looks **inside** files. `find` looks for the **files themselves**.
+
+**Match many files with `*`.** It means "anything", so `ls *.txt` lists every file that ends in `.txt`. Always run `ls` with it first, before you use it with `rm`.
+
+**Save what a command shows:**
+```bash
+ls /etc > list.txt         # makes the file, or replaces what's in it
+echo "done" >> list.txt    # adds to the end
+```
+**Be careful with `>`.** It replaces the file without asking.
+
+**Join commands with `|`.** It's called a **pipe**. It sends what the first command shows to the second:
+```bash
+ls /etc | less             # read a long list one page at a time
+ls /etc | grep host        # show only the names with "host" in them
+ls /etc | wc -l            # count them
+```
+
+## 8. Install Software
 
 On Windows, you download an installer from a website. On Linux, you ask for the software by name. It comes from a **repository**, a trusted place your distro gets its software from. The program that does this is the **package manager**.
 
@@ -141,7 +171,7 @@ On Debian, Ubuntu and Mint, run `sudo apt update` first. On RHEL, register the s
 
 **Can't find it?** Try **Flatpak** next, which works on most distros. Download from a website only if you trust it.
 
-## 8. Try It Yourself
+## 9. Try It Yourself
 
 Do these in order, as your own user. Try each one, then click **Answer**.
 
@@ -294,7 +324,43 @@ sudo dnf remove tree
 `tree` can't open a few directories in `/etc` as your own user. That's normal.
 </details>
 
-**12.** Go back to your home directory and delete `practice` and everything in it.
+**12.** Find the file called `hostname` somewhere in `/etc`. You'll see some `Permission denied` lines. Why?
+
+<details><summary>Answer</summary>
+
+```bash
+find /etc -name hostname
+# /etc/hostname
+```
+`find` looks in every directory, and your user can't open some of them. Run it with `sudo` to search them all:
+```bash
+sudo find /etc -name hostname
+```
+</details>
+
+**13.** Count how many users on your system can't log in. Their line in `/etc/passwd` has `nologin` in it.
+
+<details><summary>Answer</summary>
+
+```bash
+grep nologin /etc/passwd | wc -l
+```
+These are system users. They run services, so nobody logs in as them. [Users and Permissions](./users-and-permissions.md) explains why.
+</details>
+
+**14.** Save those lines to `system-users.txt`. Then show only the last 2.
+
+<details><summary>Answer</summary>
+
+```bash
+grep nologin /etc/passwd > system-users.txt
+
+# Verify
+tail -2 system-users.txt
+```
+</details>
+
+**15.** Go back to your home directory and delete `practice` and everything in it.
 
 <details><summary>Answer</summary>
 
@@ -324,7 +390,7 @@ ls
 
 Next, read [Users and Permissions](./users-and-permissions.md). It explains `sudo` and what `drwxr-xr-x` means.
 
-Can you do the 12 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
+Can you do the 15 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
 
 Stuck? Ask in [Discussions](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/discussions). No question is too basic.
 

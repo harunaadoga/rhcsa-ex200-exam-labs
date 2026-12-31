@@ -314,13 +314,15 @@ ls
 |---|---|
 | `command not found` | A typing mistake, or it isn't installed |
 | `No such file or directory` | Wrong name or wrong place. Check with `pwd` and `ls` |
-| `Permission denied` | You need `sudo` |
+| `Permission denied` | You don't have access to it. Check with `ls -l`. Use `sudo` only if you're changing the system |
 | You typed `cat` with no file name and nothing happens | It's waiting for you to type. Press `Ctrl+C` |
 | `^X` at the bottom of the screen | You're in `nano`. `^` means `Ctrl`, so press `Ctrl+X` to leave |
 | You're stuck in `vi` | Press `Esc`, type `:q!` and press Enter |
 | The terminal is stuck | Press `Ctrl+C` to stop the command, or `q` if you're reading a file |
 
 ## What Next
+
+Next, read [Users and Permissions](./users-and-permissions.md). It explains `sudo` and what `drwxr-xr-x` means.
 
 Can you do the 12 tasks without looking? Take a snapshot of your VM and follow the [study order](./study-order.md).
 

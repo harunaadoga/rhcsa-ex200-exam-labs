@@ -52,6 +52,8 @@ You'll see a few more on your own system. These are the ones to know first.
 - `root` is the administrator
 - `/root` is that user's home
 
+[Users and Permissions](./users-and-permissions.md) explains what root can do.
+
 ## Try It Yourself
 
 Do these as your own user. Try each one, then click **Answer**.

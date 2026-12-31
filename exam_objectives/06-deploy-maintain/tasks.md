@@ -38,6 +38,11 @@ This server doesn't exist in the lab, so chrony won't actually sync. Check that 
 - 5.4 Enable the timer so it survives a reboot, and check when it runs next.
 - 5.5 Change the timer to run every 15 minutes.
 
+## Task 6: Boot Target
+- 6.1 Show the default boot target.
+- 6.2 Make node1 boot into the graphical target.
+- 6.3 Change it back to the multi-user target, then switch to it now, without a reboot.
+
 ---
 
 From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

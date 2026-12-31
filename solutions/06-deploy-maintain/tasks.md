@@ -193,6 +193,33 @@ cat /var/log/disk-report.log                    # a new entry
 
 > Other guides use `OnUnitActiveSec=` for "every N minutes". It counts from the last time the service ran, so on its own the timer doesn't start until the service has run once. `Persistent=true` also only works with `OnCalendar`. `OnCalendar` avoids both problems.
 
+## Task 6: Boot Target
+
+### 6.1 Show the default
+```bash
+systemctl get-default
+```
+
+### 6.2 Graphical target
+```bash
+systemctl set-default graphical.target
+
+# Verify
+systemctl get-default                   # graphical.target
+```
+No desktop installed? You still get a text login after a reboot. That's normal.
+
+### 6.3 Back to multi-user
+```bash
+systemctl set-default multi-user.target     # from the next boot
+systemctl isolate multi-user.target         # now
+
+# Verify
+systemctl get-default                       # multi-user.target
+```
+
+`set-default` changes what happens at boot. `isolate` changes it now. You often need both.
+
 ---
 
 **Survives a reboot?** Only if `atd` and `chronyd` are enabled and the timer (not the service) is enabled. The GRUB change only applies after `grub2-mkconfig`, and you see it on the next boot.

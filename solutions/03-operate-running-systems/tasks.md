@@ -134,6 +134,43 @@ scp node1-file.ext hadoga@node2:/home/hadoga/
 ssh hadoga@node2 ls -l /home/hadoga/node1-file.ext
 ```
 
+## Extra practice (no video)
+
+## Task 7: Fix a Server That Won't Boot (node2)
+
+### 7.1 Break it
+```bash
+vi /etc/fstab
+```
+Add this line at the end, then save and quit. No disk has this UUID:
+```
+UUID=1234-ABCD /broken xfs defaults 0 0
+```
+```bash
+findmnt --verify                        # [E] shows the wrong line
+reboot
+```
+
+### 7.2 Fix it
+Use the VM console, not SSH. node2 waits about 90 seconds for the disk, then stops in emergency mode. Enter the root password, then:
+```bash
+findmnt --verify                        # [E] shows the wrong line
+vi /etc/fstab
+```
+Delete the line you added, then save and quit.
+```bash
+systemctl daemon-reload
+mount -a                                # must show no errors
+findmnt --verify                        # must show no errors
+reboot
+```
+```bash
+# Verify, after the reboot
+systemctl is-active multi-user.target   # active
+```
+
+> Always run `findmnt --verify` and `mount -a` after you change `/etc/fstab`. You see the mistake while you can still fix it.
+
 ---
 
 From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

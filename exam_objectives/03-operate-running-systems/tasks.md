@@ -38,6 +38,14 @@ Users adam and maryam must exist (created in objective 02).
 ## Task 6: Secure File Transfer (node1)
 - 6.1 Create `node1-file.ext` and copy it securely to user hadoga's home directory on node2.
 
+## Extra practice (no video)
+
+## Task 7: Fix a Server That Won't Boot (node2)
+You need node2's console and its root password. Take a snapshot of node2 first.
+
+- 7.1 Add this line to `/etc/fstab`, then reboot: `UUID=1234-ABCD /broken xfs defaults 0 0`
+- 7.2 node2 stops in emergency mode. Fix it from the console, so it boots normally.
+
 ---
 
 From [RHCSA EX200 Exam Labs](https://github.com/harunaadoga/rhcsa-ex200-exam-labs) by Haruna Adoga

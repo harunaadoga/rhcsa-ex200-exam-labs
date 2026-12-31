@@ -42,6 +42,8 @@ Linux calls folders **directories**. There's no `C:` drive. Everything starts at
 | `/var/log` | Logs |
 | `/tmp` | Temporary files |
 
+Want to see the whole tree, and how it compares to Windows? Read [The Linux File System](./linux-file-system.md).
+
 ## 3. The Commands You Need First
 
 [![Watch first](https://img.shields.io/badge/Watch%20first-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=0BvZ1FKAYoA) [20 Linux commands for beginners](https://www.youtube.com/watch?v=0BvZ1FKAYoA)

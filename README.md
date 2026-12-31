@@ -11,7 +11,7 @@ Works on RHEL, Rocky Linux and AlmaLinux, versions 9 and 10.
 
 | You want to | Go to |
 |---|---|
-| Learn the basics first | [New to Linux?](./docs/new-to-linux.md) The first commands, `vi` and 11 small tasks, with a [video](https://www.youtube.com/watch?v=0BvZ1FKAYoA) |
+| Learn the basics first | [New to Linux?](./docs/new-to-linux.md) The first commands, `vi` and 12 small tasks, with a [video](https://www.youtube.com/watch?v=0BvZ1FKAYoA) |
 | Know where to start | [Recommended study order](./docs/study-order.md): what to do first, and when to move on |
 | Try it now | [40 quick questions](./docs/quick-practice.md) on one VM, with answers |
 | Build the lab | [One command with Vagrant](./vagrant/README.md) or [set it up yourself](./mock-exam/setup.md) |

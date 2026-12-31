@@ -123,7 +123,7 @@ The first number is how many seconds the system has been running, so it goes up.
 
 ## What Next
 
-Go back to [New to Linux](./new-to-linux.md#3-the-commands-you-need-first) and learn the commands.
+Go back to [New to Linux](./new-to-linux.md#4-how-to-read-a-command) and learn how to read a command.
 
 ---
 

@@ -24,6 +24,9 @@
 
 You'll see a few more on your own system. These are the ones to know first.
 
+- `/usr` isn't for your own files. Yours are in `/home`.
+- On the distros here, `/bin` is a link to `/usr/bin`, so they're the same place.
+
 ## If You Know Windows
 
 | Windows | Linux |
@@ -45,6 +48,8 @@ You'll see a few more on your own system. These are the ones to know first.
 ## What Is Mounting?
 
 **Mounting** attaches a disk to a directory. Attach one to `/mnt/data`, and what you save there goes on that disk. `lsblk` shows your disks, and `df -h` shows where they're attached.
+
+On a desktop, a USB drive is usually attached for you, under `/media` on Ubuntu or `/run/media` on Fedora and RHEL.
 
 ## Three Things Called Root
 

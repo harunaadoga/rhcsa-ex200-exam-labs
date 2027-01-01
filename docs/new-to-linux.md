@@ -109,7 +109,7 @@ Names are case sensitive, so `Notes.txt` and `notes.txt` are two different files
 
 ## 6. Edit a File with vi
 
-You'll use `vi` in almost every lab.
+`nano` is easier, but `vi` is on almost every Linux server, and you'll use it in almost every lab.
 
 1. Open the file: `vi notes.txt`
 2. Press `i`, then type your text
@@ -168,6 +168,8 @@ On Debian, Ubuntu and Mint, run `sudo apt update` first. On RHEL, register the s
 **`update` doesn't mean the same thing on both.** `apt update` only gets the latest list of software, and `apt upgrade` installs the updates. `dnf update` installs the updates.
 
 **Where did it go?** An app doesn't get its own folder. The command goes in `/usr/bin`, settings go in `/etc`, and the manual goes in `/usr/share/man`. The package manager remembers every file, so it can remove them for you.
+
+**You'll see different kinds of software files.** `.deb` is for Debian, Ubuntu and Mint. `.rpm` is for the Red Hat family. **Flatpak** and **AppImage** work on most distros. Start with `apt` or `dnf`, and use the others only when you need them.
 
 **Can't find it?** Try **Flatpak** next, which works on most distros. Download from a website only if you trust it.
 
@@ -384,6 +386,7 @@ ls
 | You typed `cat` with no file name and nothing happens | It's waiting for you to type. Press `Ctrl+C` |
 | `^X` at the bottom of the screen | You're in `nano`. `^` means `Ctrl`, so press `Ctrl+X` to leave |
 | You're stuck in `vi` | Press `Esc`, type `:q!` and press Enter |
+| `Ctrl+C` doesn't copy | In most terminals, copy is `Ctrl+Shift+C` and paste is `Ctrl+Shift+V`. `Ctrl+C` stops a command |
 | The terminal is stuck | Press `Ctrl+C` to stop the command, or `q` if you're reading a file |
 
 ## What Next
